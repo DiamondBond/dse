@@ -10,8 +10,9 @@
   <title>DSE</title>
   <link rel="canonical" href="https://diamondbond.github.io/dse/">
   <link rel="icon" href="assets/mark.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="app/player.css?v=2">
-  <script type="module" src="app/main.mjs"></script>
+  <link rel="stylesheet" href="app/player.css?v=3">
+  <link rel="stylesheet" id="dark-palette" href="app/dark.css" media="(prefers-color-scheme: dark)">
+  <script type="module" src="app/main.mjs?v=3"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -86,11 +87,16 @@
           <button class="switch" role="switch" id="power" aria-label="DSE" aria-checked="true"></button>
         </div>
         <div class="segments presets" role="group" aria-label="Presets">
-          <button data-mode="3" aria-pressed="true">Spatial</button>
-          <button data-mode="4" aria-pressed="false">Studio</button>
-          <button data-mode="5" aria-pressed="false" aria-label="Presets Off">Off</button>
+          <button data-mode="3" aria-pressed="true" aria-describedby="hint-3">Spatial</button>
+          <button data-mode="4" aria-pressed="false" aria-describedby="hint-4">Studio</button>
+          <button data-mode="5" aria-pressed="false" aria-label="Presets Off" aria-describedby="hint-5">Off</button>
         </div>
-        <p class="hint" id="description">A wide soundstage with a longer room reflection.</p>
+        <div class="hint" id="description">
+          <p id="hint-3">Adds depth and eases back on reflections when the recording already has a long decay.</p>
+          <p id="hint-4" aria-hidden="true">Favours early reflections and stays closer to the recording’s tonal balance.</p>
+          <p id="hint-5" aria-hidden="true">DSE stays on without speaker filters or reflections.</p>
+          <p id="hint-bypass" aria-hidden="true">DSE is bypassed. Preamp and EQ stay in place.</p>
+        </div>
         <p id="pending" role="status" hidden></p>
       </div>
       <button id="sound" class="mobile row" aria-haspopup="dialog"><svg><use href="#tune"/></svg><b>Controls</b><span id="summary">0 dB · EQ flat</span><svg><use href="#chevron"/></svg></button>
@@ -135,6 +141,7 @@
       </div>
     </section>
   </main>
+  <p class="listening-note"><span id="rate-note">Your browser may resample audio.</span> For the reference sound, try <a href="https://diamondbond.github.io/q2-pod/#dsp" target="_blank" rel="noopener">Q2 Pod on the Shanling Q2</a>.</p>
   <footer>
     <div class="hints"><span><svg><use href="#lock"/></svg>Your music stays on this device</span><span><svg><use href="#headphones"/></svg>Designed for headphones and IEMs</span></div>
     <nav aria-label="Project"><a href="docs/notices.html#sources" target="_blank" rel="noopener">Sources</a><a href="docs/notices.html" target="_blank" rel="noopener">Notices</a></nav>
@@ -179,6 +186,8 @@
       <h3>Open, play and compare</h3>
       <p>Open a local stereo song. Press Play to start with Spatial. Try Studio for a more focused presentation. Presets Off keeps DSE processing without a room. Switch DSE off to hear the same passage with just your preamp and EQ.</p>
       <p>Match level compares one second of non-silent audio on both paths and turns down the louder one. It measures again after a new song, seek, preset or correction.</p>
+      <h3>Browser playback</h3>
+      <p>The timeline shows the file’s sample rate and the rate DSE uses. Your browser converts the audio if they differ. Your system may also mix or resample the output. The reference implementation in <a href="https://diamondbond.github.io/q2-pod/#dsp" target="_blank" rel="noopener">Q2 Pod</a> runs directly on the Shanling Q2 and skips the browser’s audio path.</p>
       <h3>Headphone correction</h3>
       <p>For sensitive earphones, set Manual preamp to −12 dB before pressing Play. Import a local parametric preset or edit the bands. Auto estimates the cut needed for the highest combined boost. It cannot predict every transient.</p>
       <p>Use Tab to move between controls, Space or Enter to activate a button, arrow keys to adjust sliders and Escape to close a sheet. Space outside a control plays or pauses.</p>

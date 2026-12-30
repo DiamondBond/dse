@@ -1,5 +1,5 @@
 import {LocalPlayer} from './player.mjs';
-import {Sound, db, drawResponse, modes, descriptions, rateLabel} from './sound.mjs';
+import {Sound, db, drawResponse, modes, rateLabel} from './sound.mjs';
 import {confirmCut, setupEditor} from './editor.mjs';
 import {pin} from './pin.mjs';
 
@@ -67,7 +67,9 @@ function updateSound() {
   switchOn('power', sound.enabled);
   switchOn('match', sound.match);
   for (const b of document.querySelectorAll('[data-mode]')) pressed(b,+b.dataset.mode === mode);
-  setText('description', sound.enabled ? descriptions[mode] : 'DSE is bypassed. Preamp and EQ stay in place.');
+  const activeHint = 'hint-' + (sound.enabled ? mode : 'bypass');
+  for (const hint of $('description').children)
+    hint.setAttribute('aria-hidden', String(hint.id !== activeHint));
   $('smart').value = smart;
   $('width').disabled = smart === 2;
   $('width').value = width;
@@ -142,6 +144,9 @@ function render() {
   $('play').disabled = !track || phase === 'seeking' || !!player.media.error;
   icon('play',player.playing ? 'pause' : 'play',player.playing ? 'Pause' : 'Play');
   setText('rate', track ? rateLabel(track.rate)+' source'+(context ? ' · DSE at '+rateLabel(player.rate) : '') : '');
+  setText('rate-note', track?.rate && context && track.rate !== player.rate
+    ? `Your browser converts ${rateLabel(track.rate)} to ${rateLabel(player.rate)} for DSE.`
+    : 'Your browser may resample audio.');
   $('volume').value = Math.round(player.volume*100);
   tint($('volume'));
   setText('level',$('volume').value+'%');
@@ -178,6 +183,7 @@ function commit(kind) {
 }
 function appearanceTo(theme) {
   document.documentElement.dataset.theme = theme;
+  if (appearance) $('dark-palette').media = theme === 'dark' ? 'all' : 'not all';
   const title = 'Switch to '+(theme === 'dark' ? 'light' : 'dark')+' appearance';
   $('theme').title = title;
   $('theme').setAttribute('aria-label', title);

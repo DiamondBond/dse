@@ -23,22 +23,6 @@
   background: var(--bg);
   color: var(--ink);
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0c0d0e;
-  --surface: #18191b;
-  --ink: #f7f7f6;
-  --muted: #adaeb1;
-  --fill: #27282b;
-  --hover: #34363a;
-  --track: #4b4d51;
-  --line: #333438;
-  --accent: #f7f7f6;
-  --accent-hover: #d9dadd;
-  --ink-on: #101113;
-  --soft: #25272b;
-  --danger: #ff9ba1;
-}
 * {box-sizing: border-box}
 ::selection {background: var(--accent); color: var(--ink-on)}
 [hidden], .mobile, .sprites {display: none !important}
@@ -157,7 +141,10 @@ input[type=range]::-moz-range-track {height: 5px; background: transparent}
 .presets {margin-top: 6px}
 .hint {line-height: 1.45; margin-top: 7px}
 #pending {color: var(--accent); font-size: .84375rem; margin-top: 6px}
-#description {min-height: 1.45em; margin: 11px 0 8px}
+/* Size to the longest hint so switching rooms never moves the controls. */
+#description {display: grid; margin: 11px 0 8px}
+#description p {grid-area: 1 / 1; text-wrap: pretty}
+#description [aria-hidden=true] {visibility: hidden}
 .setting,summary,.details {font-size: .9375rem; font-weight: 540}
 .secondary {margin-left: auto; font-weight: 450; text-align: right}
 summary {list-style: none; border-radius: 10px; margin-inline: -10px; padding-inline: 10px}
@@ -183,6 +170,8 @@ details[open] summary svg {transform: rotate(90deg)}
 .actions {gap: 10px}
 .actions button {flex: 1; padding: 0 8px}
 .actions svg {width: 18px}
+.listening-note {color: var(--muted); font-size: .84375rem; line-height: 1.5; text-align: center; text-wrap: balance; padding-bottom: 18px}
+.listening-note a {color: var(--ink)}
 footer {border-top: 1px solid var(--line); padding: 18px 0 max(20px,env(safe-area-inset-bottom)); font-size: .8125rem; color: var(--muted); gap: 12px}
 .hints,nav {gap: 22px}
 .hints span {gap: 7px}
@@ -271,7 +260,7 @@ textarea {display: block; width: 100%; height: 105px; max-height: 30vh; resize: 
   .sound {padding: 10px 15px 5px; border-radius: 16px}
   .compare {margin: 0}
   .presets {margin-top: 1px}
-  #description {display: none}
+  #description {margin: 9px 3px 0; font-size: .8125rem; line-height: 1.4}
   #sound {width: calc(100% + 16px); text-align: left; background: transparent; gap: 7px; padding: 0 8px; margin: 5px -8px 0; min-height: 47px}
   #summary {font-size: .84rem; font-weight: 450; color: var(--muted); margin-left: auto}
   #sound svg:last-child {width: 16px; color: var(--muted)}
@@ -332,7 +321,8 @@ textarea {display: block; width: 100%; height: 105px; max-height: 30vh; resize: 
 .curve.bypassed .plot {opacity: .45}
 /* Keep comparison and the Sound sheet entry together on short screens. */
 @media (min-width: 821px) and (max-height: 970px) {
-  main {padding-block: clamp(16px, calc(20vh - 150px), 44px)}
+  main {padding-block: clamp(13px, calc(20vh - 168px), 36px)}
+  .listening-note {padding-bottom: 12px}
   footer {padding-block: 11px 12px}
 }
 @media (min-width: 821px) and (max-height: 795px) {
@@ -390,12 +380,12 @@ textarea {display: block; width: 100%; height: 105px; max-height: 30vh; resize: 
   .reference {grid-column: 1/-1; width: 100%; gap: 9px}
   .reference a {flex: 1; padding-inline: 6px; gap: 7px; font-size: .875rem}
   main {padding-top: 18px}
-  .art {width: clamp(135px, min(37svh, 100svh - 568px), 358px)}
+  .art {width: clamp(115px, min(37svh, 100svh - 602px), 358px)}
 }
 @media (max-width: 820px) and (max-height: 730px) {
   .top {padding-block: 5px 8px; row-gap: 4px}
   .reference a {min-height: 38px}
-  .art {width: clamp(94px, min(36svh, 100svh - 487px), 248px)}
+  .art {width: clamp(94px, min(36svh, 100svh - 535px), 248px)}
   main {padding-top: 11px}
 }
 @media (max-width: 380px) {

@@ -1,10 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
 export const modes = {3:'Spatial', 4:'Studio', 5:'Presets Off'};
-export const descriptions = {
-  3:'A wide soundstage with a longer room reflection.',
-  4:'A more focused soundstage with a shorter reflection.',
-  5:'DSE stays on without speaker filters or reflections.',
-};
 
 export function db(x) {
   if (!Number.isFinite(x)) return '—';

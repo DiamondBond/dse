@@ -1,0 +1,17 @@
+/* The media query on the link selects this palette before the first paint. */
+:root {
+  color-scheme: dark;
+  --bg: #0c0d0e;
+  --surface: #18191b;
+  --ink: #f7f7f6;
+  --muted: #adaeb1;
+  --fill: #27282b;
+  --hover: #34363a;
+  --track: #4b4d51;
+  --line: #333438;
+  --accent: #f7f7f6;
+  --accent-hover: #d9dadd;
+  --ink-on: #101113;
+  --soft: #25272b;
+  --danger: #ff9ba1;
+}
