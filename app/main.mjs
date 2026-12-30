@@ -144,9 +144,6 @@ function render() {
   $('play').disabled = !track || phase === 'seeking' || !!player.media.error;
   icon('play',player.playing ? 'pause' : 'play',player.playing ? 'Pause' : 'Play');
   setText('rate', track ? rateLabel(track.rate)+' source'+(context ? ' · DSE at '+rateLabel(player.rate) : '') : '');
-  setText('rate-note', track?.rate && context && track.rate !== player.rate
-    ? `Your browser converts ${rateLabel(track.rate)} to ${rateLabel(player.rate)} for DSE.`
-    : 'Your browser may resample audio.');
   $('volume').value = Math.round(player.volume*100);
   tint($('volume'));
   setText('level',$('volume').value+'%');

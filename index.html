@@ -9,10 +9,10 @@
   <meta name="description" content="Hear DSE with your own music. Compare Spatial and Studio, apply headphone EQ and set your preamp. Audio stays on your device.">
   <title>DSE</title>
   <link rel="canonical" href="https://diamondbond.github.io/dse/">
-  <link rel="icon" href="assets/mark.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="app/player.css?v=3">
+  <link rel="icon" href="assets/mark.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="app/player.css?v=4">
   <link rel="stylesheet" id="dark-palette" href="app/dark.css" media="(prefers-color-scheme: dark)">
-  <script type="module" src="app/main.mjs?v=3"></script>
+  <script type="module" src="app/main.mjs?v=4"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +37,7 @@
   </svg>
 
   <header class="top">
-    <div class="brand"><img src="assets/diamond.svg" width="32" height="32" alt=""><h1 aria-label="DSE">DSE</h1></div>
+    <div class="brand"><img src="assets/diamond.svg?v=3" width="32" height="32" alt=""><h1 aria-label="DSE">DSE</h1></div>
     <nav aria-label="Reference" class="reference">
       <a href="reference/spec/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#book"/></svg>Specification</a>
       <a href="reference/publications/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#papers"/></svg>Publications</a>
@@ -54,7 +54,7 @@
   <main>
     <section class="deck" aria-label="Now playing">
       <div class="art">
-        <img id="cover" src="assets/cover.svg?v=2" alt="" width="500" height="500">
+        <img id="cover" src="assets/cover.svg?v=3" alt="" width="500" height="500">
         <img id="art" alt="" width="500" height="500" hidden>
       </div>
       <div class="song">
@@ -141,7 +141,8 @@
       </div>
     </section>
   </main>
-  <p class="listening-note"><span id="rate-note">Your browser may resample audio.</span> For the reference sound, try <a href="https://diamondbond.github.io/q2-pod/#dsp" target="_blank" rel="noopener">Q2 Pod on the Shanling Q2</a>.</p>
+  <p class="listening-note">Your browser may resample audio.<br>
+    For the reference sound, try DSE via <a href="https://diamondbond.github.io/q2-pod/#dsp" target="_blank" rel="noopener">Q2 Pod on the Shanling Q2</a>, currently the only player with it built in.</p>
   <footer>
     <div class="hints"><span><svg><use href="#lock"/></svg>Your music stays on this device</span><span><svg><use href="#headphones"/></svg>Designed for headphones and IEMs</span></div>
     <nav aria-label="Project"><a href="docs/notices.html#sources" target="_blank" rel="noopener">Sources</a><a href="docs/notices.html" target="_blank" rel="noopener">Notices</a></nav>
