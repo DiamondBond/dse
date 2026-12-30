@@ -1,8 +1,16 @@
-# DSE
+<p align="center">
+  <a href="https://diamondbond.github.io/dse/"><img src="assets/readme-banner.svg" width="100%" alt="DSE. Hear DSE with your own music. The player with Spatial selected and headphone EQ controls visible."></a>
+</p>
 
-Hear DSE with your own music.
-
-[Try DSE](https://diamondbond.github.io/dse/) · [Controls](#controls) · [Formats](#formats) · [Help](#help) · [Specification](https://diamondbond.github.io/libdse/spec/) · [Publications](https://diamondbond.github.io/libdse/publications/) · [libdse](https://github.com/DiamondBond/libdse)
+<p align="center">
+  <a href="https://diamondbond.github.io/dse/"><img src="assets/badges/try-dse.svg" alt="Try DSE" height="26"></a>
+  <a href="#controls"><img src="assets/badges/controls.svg" alt="Controls" height="26"></a>
+  <a href="#formats"><img src="assets/badges/formats.svg" alt="Formats" height="26"></a>
+  <a href="#help"><img src="assets/badges/help.svg" alt="Help" height="26"></a>
+  <a href="https://diamondbond.github.io/libdse/spec/"><img src="assets/badges/specification.svg" alt="Specification" height="26"></a>
+  <a href="https://diamondbond.github.io/libdse/publications/"><img src="assets/badges/publications.svg" alt="Publications" height="26"></a>
+  <a href="https://github.com/DiamondBond/libdse"><img src="assets/badges/libdse.svg" alt="libdse" height="26"></a>
+</p>
 
 1. **Open a song** from your device or drop a stereo file on the player.
 2. **Press Play** to hear Spatial through headphones or IEMs.
@@ -36,7 +44,7 @@ For sensitive IEMs, choose **Manual** and set **−12 dB** before Play. Leave th
 
 ## Formats
 
-Start with stereo PCM WAV. FLAC, MP3 and AAC in supported containers depend on the browser decoder. The player requires WebAssembly SIMD, AudioWorklet and a 44.1 or 48 kHz context. Source and processing rates can differ.
+Start with stereo PCM WAV. FLAC, MP3 and AAC in supported containers depend on the browser decoder. Local WAV, FLAC, MP3 and AAC/M4A playback passed in Chromium 156 on Linux. The player requires WebAssembly SIMD, AudioWorklet and a 44.1 or 48 kHz context. Source and processing rates can differ.
 
 ## Help
 
@@ -50,7 +58,11 @@ Start with stereo PCM WAV. FLAC, MP3 and AAC in supported containers depend on t
 npm start
 ```
 
-Open [localhost](http://127.0.0.1:8080/). The app has no installed JavaScript dependencies. Use Python 3, Node.js 22 and matching Chromium and ChromeDriver binaries to run `npm test` and `npm run test:browser`. A single media element feeds the WebAssembly worklet and one master gain. The [library](https://github.com/DiamondBond/libdse) supplies the renderer and rooms.
+Open [localhost](http://127.0.0.1:8080/). The app has no installed JavaScript dependencies. Use Python 3, Node.js 22 and matching Chromium and ChromeDriver binaries to run `npm test` and `npm run test:browser`. The full session check uses FFmpeg and `npm run test:session`. A single media element feeds the WebAssembly worklet and one master gain. The [library](https://github.com/DiamondBond/libdse) supplies the renderer and rooms.
+
+## Support and contributions
+
+[Report a problem](https://github.com/DiamondBond/dse/issues) · [Private security reporting](SECURITY.md) · [Contribution guide](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
 
 ## Credits
 

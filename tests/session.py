@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Production UI with short, synthetic stereo probes. Requires ChromeDriver and FFmpeg."""
+
+from browser import server, until, Driver, ROOT, probes
+from pathlib import Path
+import contextlib, argparse, tempfile, subprocess, wave, random, time
+from array import array
+
+
+def signals(root):
+    rng = random.Random(129)
+    samples = array("h", (rng.randint(-8200, 8200) for _ in range(2 * 44100)))
+    for ch in (1, 2, 6):
+        with wave.open(str(root / f"{ch}.wav"), "wb") as f:
+            f.setparams((ch, 2, 44100, 0, "NONE", ""))
+            f.writeframes(samples.tobytes() * 6)
+    (root / "invalid.wav").write_text("Not audio")
+    for ext in ("flac", "mp3", "m4a"):
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-loglevel",
+                "error",
+                "-i",
+                str(root / "2.wav"),
+                "-metadata",
+                "title=Test signal",
+                "-metadata",
+                "artist=Local test",
+                str(root / ("2." + ext)),
+            ],
+            check=True,
+        )
+
+
+def run(d, url, files):
+    js = d.execute_script
+
+    def yes(expression, timeout=9):
+        try:
+            return until(lambda: js("return " + expression), timeout)
+        except RuntimeError:
+            raise AssertionError(
+                (
+                    expression,
+                    js(
+                        "return [document.title,document.querySelector('#issue')?.textContent,document.querySelector('#pending')?.textContent]"
+                    ),
+                    d.get_log("browser"),
+                )
+            ) from None
+
+    def click(sel):
+        d.find_element("css selector", sel).click()
+
+    def setval(sel, value):
+        js(
+            "const target=document.querySelector(arguments[0]);target.value=arguments[1];target.dispatchEvent(new Event('input',{bubbles:true}));",
+            sel,
+            value,
+        )
+
+    def size(w, h):
+        d.execute_cdp_cmd(
+            "Emulation.setDeviceMetricsOverride",
+            dict(width=w, height=h, deviceScaleFactor=1, mobile=False),
+        )
+
+    def load(file):
+        d.find_element("id", "file").send_keys(str(files / file))
+
+    def hover(sel):
+        x, y = js(
+            "const r=document.querySelector(arguments[0]).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]",
+            sel,
+        )
+        d.execute_cdp_cmd("Input.dispatchMouseEvent", dict(type="mouseMoved", x=x, y=y))
+        time.sleep(0.18)
+        return js(
+            "const s=getComputedStyle(document.querySelector(arguments[0]));return [s.backgroundColor,s.outlineStyle]",
+            sel,
+        )
+
+    size(1420, 970)
+    d.get(url)
+    yes("document.querySelector('#import')?.disabled===false", 20)
+    js("window.el=id=>document.getElementById(id)")
+    yes(
+        "el('state').textContent==='DSE On · Spatial' && el('smart').value==='2' && el('contrast').value==='1' && el('dynamics').value==='3'"
+    )
+    for theme in range(2):
+        for sel in ["#power", "#match", "#advanced summary"]:
+            assert hover(sel) == ["rgba(0, 0, 0, 0)", "none"], sel
+        click("#theme")
+    print("Hover and defaults verified in light and dark modes.", flush=True)
+    click("#advanced summary")
+    yes("el('advanced').open && el('width').disabled")
+    click("#advanced summary")
+    for w, h in [(320, 640), (390, 844), (821, 744), (1280, 740)]:
+        size(w, h)
+        yes("document.documentElement.scrollWidth<=innerWidth")
+        if w <= 390:
+            click("#sound")
+            yes("el('sheet').open && el('sheet').scrollWidth<=el('sheet').clientWidth")
+            click("#sheet .close")
+            yes("document.activeElement===el('sound')")
+    size(1420, 970)
+    setval("#trim", -12)
+    click("#import")
+    setval("#text", "Preamp: -2 dB\nBadLine")
+    click("#preview")
+    yes("el('apply').disabled && el('eq-error').textContent.includes('Line 2')")
+    setval("#text", "Preamp: 3 dB\nFilter: ON PK Fc 120 Hz Gain 3 dB Q 1")
+    click("#preview")
+    yes("!el('review').hidden && !el('choice').querySelector('[value=import]')")
+    click("#apply")
+    yes("el('trim').value==='-12' && el('bands-state').textContent==='1 on'")
+    click("#bands")
+    click("#power")
+    click("#reset")
+    yes(
+        "el('state').textContent==='DSE On · Spatial' && el('trim').value==='-12' && el('bands-state').textContent==='Bypassed'"
+    )
+    print(
+        "Phone, desktop, EQ import, trim hold, reset and band bypass passed.",
+        flush=True,
+    )
+    for file, word in [
+        ("1.wav", "one channel"),
+        ("6.wav", "6 channels"),
+        ("invalid.wav", "read"),
+    ]:
+        load(file)
+        yes("!el('issue').hidden && el('issue').textContent.includes('" + word + "')")
+    # No HTTP traffic is needed to play a second local file.
+    d.execute_cdp_cmd("Network.enable", {})
+    d.execute_cdp_cmd(
+        "Network.emulateNetworkConditions",
+        dict(offline=True, latency=0, downloadThroughput=-1, uploadThroughput=-1),
+    )
+    for ext in ["wav", "flac", "mp3", "m4a"]:
+        load("2." + ext)
+        yes(
+            "el('issue').hidden && !el('seek').disabled && el('seek').max>5 && !el('play').disabled"
+        )
+        click("#play")
+        yes(
+            "el('play').title==='Pause' && el('seek').valueAsNumber>.15 && el('issue').hidden"
+        )
+        if ext == "wav":
+            click("#power")
+            yes("el('state').textContent.startsWith('DSE Off')")
+            click("#power")
+            click('[data-mode="4"]')
+            yes("el('state').textContent==='DSE On · Studio' && el('pending').hidden")
+            click('[data-mode="5"]')
+            yes(
+                "el('state').textContent==='DSE On · Presets Off' && el('pending').hidden"
+            )
+            click("#reset")
+            click("#match")
+            yes("el('matching').textContent.includes('dB')")
+            setval("#seek", 3.4)
+            js("el('seek').dispatchEvent(new Event('change'))")
+            yes("el('seek').valueAsNumber>3.55 && el('play').title==='Pause'")
+        click("#play")
+        yes(
+            "el('play').title==='Play' && el('trim').value==='-12' && el('issue').hidden"
+        )
+        print("Local stereo " + ext + " played offline.", flush=True)
+    setval("#seek", 5.65)
+    js("el('seek').dispatchEvent(new Event('change'))")
+    yes("!el('play').disabled")
+    click("#play")
+    yes("el('play').title==='Play' && el('seek').valueAsNumber>5.8")
+    click("#play")
+    yes(
+        "el('play').title==='Pause' && el('seek').valueAsNumber<2 && el('seek').valueAsNumber>.1"
+    )
+    click("#play")
+    yes("!localStorage.length && !sessionStorage.length")
+    print(
+        "Seek, room switches, level matching, end, replay and storage checks passed.",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--published", action="store_true", help="Check the deployed static Pages build"
+    )
+    args = parser.parse_args()
+    origin = (
+        contextlib.nullcontext("https://diamondbond.github.io/dse/")
+        if args.published
+        else server()
+    )
+    with origin as url, tempfile.TemporaryDirectory() as temp, Driver() as d:
+        signals(Path(temp))
+        run(d, url, Path(temp))
+        d.execute_cdp_cmd(
+            "Network.emulateNetworkConditions",
+            dict(offline=False, latency=0, downloadThroughput=-1, uploadThroughput=-1),
+        )
+        probes(d, url)

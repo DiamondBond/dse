@@ -1,19 +1,67 @@
 #!/usr/bin/env python3
 """Build a deterministic player source archive without recursively embedding downloads."""
-from pathlib import Path
-import gzip,hashlib,json,tarfile
 
-root=Path(__file__).resolve().parents[1]
-name="dse-"+json.loads((root/"package.json").read_text())["version"]
-out=root/"docs"/(name+".tar.gz")
-with out.open("wb") as file,gzip.GzipFile(fileobj=file,mode="wb",filename="",mtime=0) as gz,tarfile.open(fileobj=gz,mode="w|") as tar:
-    for part in ("app","assets","vendor","tests","tools","package.json","index.html","docs/notices.html","README.md","LICENSE"):
-        base=root/part
+from pathlib import Path
+import gzip, hashlib, json, tarfile, subprocess, sys
+
+root = Path(__file__).resolve().parents[1]
+name = "dse-" + json.loads((root / "package.json").read_text())["version"]
+out = root / "docs" / (name + ".tar.gz")
+subprocess.run([sys.executable, str(root / "tools/pin.py"), "--check"], check=True)
+pin = json.loads(
+    (root / "app/pin.mjs").read_text().split("export const pin = ", 1)[1].rstrip(";\n")
+)
+library = json.loads((root / "reference/release.json").read_bytes())
+if (
+    library["version"] != pin["version"]
+    or library["binaries"]["wasm"] != pin["files"]["dse.wasm"]
+    or library["suite_sha256"] != pin["suite"]
+):
+    raise SystemExit("Mismatched reference docs and engine")
+files = [
+    root / "index.html",
+    *sorted((root / "app").glob("*")),
+    root / "assets/cover.svg",
+    root / "assets/mark.svg",
+]
+pin["source_files"] = {
+    p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+    for p in files
+}
+pin["library_manifest"] = hashlib.sha256(
+    (root / "reference/release.json").read_bytes()
+).hexdigest()
+(root / "docs/release.json").write_text(json.dumps(pin, indent=2) + "\n")
+with out.open("wb") as file, gzip.GzipFile(
+    fileobj=file, mode="wb", filename="", mtime=0
+) as gz, tarfile.open(fileobj=gz, mode="w|") as tar:
+    for part in (
+        "app",
+        "assets",
+        "vendor",
+        "reference",
+        "tests",
+        "tools",
+        "package.json",
+        "index.html",
+        "docs/notices.html",
+        "docs/release.json",
+        "README.md",
+        "LICENSE",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "CHANGELOG.md",
+    ):
+        base = root / part
         for p in sorted(base.rglob("*") if base.is_dir() else [base]):
-            if not p.is_file() or "__pycache__" in p.parts: continue
-            info=tar.gettarinfo(str(p),name+"/"+p.relative_to(root).as_posix())
-            info.uid=info.gid=info.mtime=0
-            info.uname=info.gname=""
-            info.mode=0o644
-            with p.open("rb") as data: tar.addfile(info,data)
-(root/"docs/SHA256SUMS").write_text(hashlib.sha256(out.read_bytes()).hexdigest()+"  "+out.name+"\n")
+            if not p.is_file() or "downloads" in p.parts or "__pycache__" in p.parts:
+                continue
+            info = tar.gettarinfo(str(p), name + "/" + p.relative_to(root).as_posix())
+            info.uid = info.gid = info.mtime = 0
+            info.uname = info.gname = ""
+            info.mode = 0o644
+            with p.open("rb") as data:
+                tar.addfile(info, data)
+(root / "docs/SHA256SUMS").write_text(
+    hashlib.sha256(out.read_bytes()).hexdigest() + "  " + out.name + "\n"
+)

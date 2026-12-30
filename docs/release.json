@@ -1,0 +1,33 @@
+{
+  "player": "0.1.0-dev.1",
+  "version": "0.1.0-dev.1",
+  "folder": "vendor/libdse-0.1.0-dev.1",
+  "suite": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
+  "files": {
+    "dse.wasm": "43a54747dc28a61f270ad31c1ab7a52d2c2773fd02fa348f790a884a50640a5b",
+    "dse.mjs": "32b17a33839d386009a421f47ead4f107aceeb34196a9a2b0a022bbbeea587ef",
+    "spatial-48000.wav": "1fbebe519304652dc45b32410f0745605055ce90b058d4f58e976403474863bc",
+    "spatial-room-48000.wav": "ff06ff96151480c2121cf73f2791ae835b6da6ea4917861d319fd83523e76fc1",
+    "studio-48000.wav": "7c7d16ac69ed9071b945c5baa8b735b61f35b9db3ad31009c9fe27b9aabad5dc",
+    "studio-room-48000.wav": "44de768ad23db1fd34a9f89e0b8b7bd85f6cfe5e1d6efa6b89d96e371f37d360",
+    "crossfeed-notice.txt": "721e5a1d2ee2694fab7447be11f0b16c113102babf733c98aea789f9b2d7e9f9",
+    "dse-notice.txt": "4be3f2e762ce662b1223752304064e01df3810ae54113701c805f195e02d37f0",
+    "spatial-notice.txt": "0f923267d04e339c495f49a24dc47c7c4e39f786880423e78d3648b2fede250f",
+    "studio-notice.txt": "49dba2b524df942a3798e90be2b4050e21715308e1a3ad505fa0c88cc09c3678"
+  },
+  "worklet": "f17c52586552314b958ff9aa3a010b5c57d24e3b781618ad76daf42d810d5c01",
+  "source_files": {
+    "index.html": "5565e8c8af606fd0eadacea26bd4ebf8cb4e9638db1e4e2f33d5bd08d9ab6fac",
+    "app/editor.mjs": "192d917b38fa5f600f229fbdef0bffc6c6d08581236883a7d8ef1e5bc38f2604",
+    "app/main.mjs": "0bd15ed3636f92f7c2b998662263b2ff46410a3f2b53404eb37e2424b60052d5",
+    "app/metadata.mjs": "21a7e3855bb5ca2b0b50417f7f80bb5c6378d4f0b4435a2dd3aea1a8b55cf74c",
+    "app/pin.mjs": "1cc84311c10fc363e7a70c8dabbeff1f0efa5a71b62baadc33da3836001e8d37",
+    "app/player.css": "07e117a0e5822cd10ab79c671c7b029597db9185a7b85fec464a5ce80f0bf590",
+    "app/player.mjs": "4874dd76f7240edcb900b48314db54cfd3ae7541eefa093320119bcb8d140f00",
+    "app/sound.mjs": "9fd69f4abb038f5b94ba758f7e6b653d3e3c0bd529f4ad4d07b401a38963e8aa",
+    "app/worklet.js": "f17c52586552314b958ff9aa3a010b5c57d24e3b781618ad76daf42d810d5c01",
+    "assets/cover.svg": "28d85c800fb97b44179d95863b877152ccdf982dfd06f44ec4916fb48b71a09b",
+    "assets/mark.svg": "bb0c9fd2ad109e64864c66d596934baecfb74090327250515a81a5a0eefedb50"
+  },
+  "library_manifest": "359ac2fb0af3475aa2806ae16475ce0a04f83f45e0e1bcddad31ba78bcea6dd2"
+}

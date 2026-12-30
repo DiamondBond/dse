@@ -67,7 +67,12 @@ def stress(d, origin, seconds):
             print(result, flush=True)
             return
         time.sleep(min(20, max(0.3, seconds / 20)))
-        print(d.execute_script("return Object.values(window.progress).map(s=>[s.rate,s.elapsed,s.jumps,s.invalid,s.clips])"),flush=True)
+        print(
+            d.execute_script(
+                "return Object.values(window.progress).map(s=>[s.rate,s.elapsed,s.jumps,s.invalid,s.clips])"
+            ),
+            flush=True,
+        )
     raise RuntimeError("Stream check timed out")
 
 
