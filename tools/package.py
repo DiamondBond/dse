@@ -22,6 +22,7 @@ files = [
     root / "index.html",
     *sorted((root / "app").glob("*")),
     root / "assets/cover.svg",
+    root / "assets/diamond.svg",
     root / "assets/mark.svg",
 ]
 pin["source_files"] = {

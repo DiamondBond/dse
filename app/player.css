@@ -1,18 +1,19 @@
 /* Flat surfaces and system typography follow the Q2 Deck player. */
 :root {
   color-scheme: light;
-  --bg: #f5f5f7;
+  --bg: #f5f5f5;
   --surface: #fff;
-  --ink: #17181b;
-  --muted: #626570;
-  --fill: #edeef2;
-  --hover: #e3e6ed;
-  --track: #d4d6de;
-  --line: #dfe1e6;
-  --blue: #215fd2;
-  --accent: #2565df;
-  --ink-on: white;
-  --soft: #e8effe;
+  --ink: #101113;
+  --muted: #626366;
+  --fill: #edeef0;
+  --hover: #e1e2e4;
+  --track: #cecfd2;
+  --line: #dfe0e1;
+  --accent: #25272b;
+  --accent-hover: #404348;
+  --ink-on: #f7f7f6;
+  --soft: #f1f1f0;
+  accent-color: var(--accent);
   --danger: #b3192d;
   --art: clamp(270px, 43vh, 418px);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
@@ -24,20 +25,22 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0c0d0f;
-  --surface: #18191d;
-  --ink: #f4f5f8;
-  --muted: #a9acb6;
-  --fill: #26282f;
-  --hover: #33353c;
-  --track: #454851;
-  --line: #303238;
-  --blue: #8ab4ff;
-  --accent: #356fe1;
-  --soft: #203150;
+  --bg: #0c0d0e;
+  --surface: #18191b;
+  --ink: #f7f7f6;
+  --muted: #adaeb1;
+  --fill: #27282b;
+  --hover: #34363a;
+  --track: #4b4d51;
+  --line: #333438;
+  --accent: #f7f7f6;
+  --accent-hover: #d9dadd;
+  --ink-on: #101113;
+  --soft: #25272b;
   --danger: #ff9ba1;
 }
 * {box-sizing: border-box}
+::selection {background: var(--accent); color: var(--ink-on)}
 [hidden], .mobile, .sprites {display: none !important}
 .sr {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -61,17 +64,17 @@ button {
 button:not(:disabled):hover {background: var(--hover)}
 /* Transparent row controls get a text cue. Keep the pointer and keyboard
    hit targets generous without painting a box tight against the label. */
-summary:hover,summary:hover svg,#sound:hover:not(:disabled) {color: var(--blue); background: transparent}
+summary:hover,summary:hover svg,#sound:hover:not(:disabled) {color: var(--accent); background: transparent}
 button:active:not(:disabled) {opacity: .76}
 button:disabled,input:disabled {cursor: default; opacity: .48}
-:focus-visible {outline: 3px solid var(--blue); outline-offset: 3px}
+:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px}
 svg {width: 20px; height: 20px; stroke-width: 1.8; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none}
-a {color: var(--blue); text-underline-offset: .2em}
+a {color: var(--accent); text-underline-offset: .2em}
 .icon {width: 44px; height: 44px; min-height: 44px; padding: 0; background: transparent; border-radius: 50%; flex: none}
 .icon svg {width: 23px; height: 23px}
 button.primary, button[aria-pressed=true] {background: var(--accent); color: var(--ink-on)}
-button.primary:not(:disabled):hover,button[aria-pressed=true]:hover {background: #1b51bb}
-button.link {color: var(--blue); background: transparent; padding: 0 8px; min-height: 40px}
+button.primary:not(:disabled):hover,button[aria-pressed=true]:hover {background: var(--accent-hover)}
+button.link {color: var(--accent); background: transparent; padding: 0 8px; min-height: 40px}
 button.link:not(:disabled):hover {background: transparent; text-decoration: underline; text-underline-offset: .2em}
 .link svg {width: 17px; height: 17px}
 .top,.brand,.tools,.hints,.hints span,nav,.row,footer,.actions,.volume,.transport,.times,.segments {
@@ -95,22 +98,29 @@ main {
 .song h2 {font-size: 1.375rem; letter-spacing: -.038em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden}
 .song p {margin-top: 5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
 .timeline {margin-top: 12px}
-input[type=range] {
-  appearance: none; width: 100%; display: block; height: 36px; padding: 0;
-  --value: 0%; --tint: var(--blue); background: transparent;
+/* Draw both track layers behind the native thumb. Dim the whole control
+   together so the fill cannot show through a disabled thumb. */
+.slider {position: relative; min-width: 0; flex: 1; --tint: var(--accent)}
+.deck .slider {--tint: var(--ink)}
+.slider::before,.slider::after {
+  content: ''; pointer-events: none; position: absolute; left: 0; top: calc(50% - 2.5px);
+  height: 5px; border-radius: 5px;
 }
-input[type=range]::-webkit-slider-runnable-track {height: 5px; background: var(--track); border-radius: 5px}
+.slider::before {width: 100%; background: var(--track)}
+.slider::after {width: var(--value, 0%); background: var(--tint)}
+.slider:has(:disabled) {opacity: .48}
+input[type=range] {
+  appearance: none; position: relative; z-index: 1; width: 100%; display: block;
+  height: 36px; padding: 0; background: transparent;
+}
+input[type=range]:disabled {opacity: 1}
+input[type=range]::-webkit-slider-runnable-track {height: 5px; background: transparent}
 input[type=range]::-webkit-slider-thumb {
   appearance: none; width: 15px; height: 15px; margin-top: -5px;
   border-radius: 50%; background: var(--tint); border: 0;
 }
 input[type=range]::-moz-range-thumb {width: 15px; height: 15px; background: var(--tint); border-radius: 50%; border: 0}
-input[type=range]::-moz-range-track {height: 5px; background: var(--track); border-radius: 5px}
-/* An SVG-like fill without a gradient. Keep the native keyboard and touch range. */
-.slider {position: relative; min-width: 0; flex: 1}
-.slider::after {content: ''; pointer-events: none; position: absolute; inset: calc(50% - 2.5px) auto auto 0; height: 5px; width: var(--value); background: var(--tint, var(--blue)); border-radius: 6px}
-.slider:has(:disabled)::after {opacity: .48}
-.deck .slider,.deck input[type=range] {--tint: var(--ink)}
+input[type=range]::-moz-range-track {height: 5px; background: transparent}
 .times,.volume,output,.hint,.secondary,small {font-size: .84375rem; color: var(--muted)}
 .times {font-size: .78125rem; gap: 4px; margin-top: -4px}
 .times span,.volume,output,.values,.number {font-variant-numeric: tabular-nums}
@@ -118,7 +128,7 @@ input[type=range]::-moz-range-track {height: 5px; background: var(--track); bord
 .transport {justify-content: center; gap: clamp(24px,4vw,48px); margin: 13px auto}
 .transport .icon svg {width: 26px; height: 26px}
 #play {width: 62px; height: 62px; border-radius: 50%; background: var(--ink); color: var(--surface); padding: 0}
-#play:hover:not(:disabled) {background: var(--accent); color: white}
+#play:hover:not(:disabled) {background: var(--accent-hover); color: var(--ink-on)}
 #play svg {width: 29px; height: 29px}
 .volume {gap: 12px; margin: 0 -3px 0 -10px}
 .volume .icon {color: var(--muted)}
@@ -136,16 +146,17 @@ input[type=range]::-moz-range-track {height: 5px; background: var(--track); bord
 .switch::before {background: var(--track); height: 26px; width: 44px; border-radius: 18px}
 .switch::after {background: white; height: 20px; width: 20px; border-radius: 50%; left: 4px; transition: transform .16s}
 .switch[aria-checked=true]::before {background: var(--accent)}
-.switch[aria-checked=true]::after {transform: translateX(18px)}
+.switch[aria-checked=true]::after {background: var(--ink-on); transform: translateX(18px)}
 .switch:hover:not(:disabled) {background: transparent}
-.switch:hover:not(:disabled)::before {filter: brightness(1.12)}
+.switch:hover:not(:disabled)::before {filter: brightness(1.08)}
+.switch[aria-checked=true]:hover:not(:disabled)::before {background: var(--accent-hover); filter: none}
 .switch:focus-visible {outline: none}
-.switch:focus-visible::before {outline: 3px solid var(--blue); outline-offset: 3px}
+.switch:focus-visible::before {outline: 3px solid var(--accent); outline-offset: 3px}
 .segments {gap: 3px; border-radius: 11px; padding: 4px; background: var(--fill)}
 .segments button {flex: 1; min-height: 37px; padding: 0 8px; border-radius: 8px}
 .presets {margin-top: 6px}
 .hint {line-height: 1.45; margin-top: 7px}
-#pending {color: var(--blue); font-size: .84375rem; margin-top: 6px}
+#pending {color: var(--accent); font-size: .84375rem; margin-top: 6px}
 #description {min-height: 1.45em; margin: 11px 0 8px}
 .setting,summary,.details {font-size: .9375rem; font-weight: 540}
 .secondary {margin-left: auto; font-weight: 450; text-align: right}
@@ -167,8 +178,8 @@ details[open] summary svg {transform: rotate(90deg)}
 .curve svg {width: 100%; height: auto; display: block; stroke: none; color: var(--muted); border-radius: 9px}
 .curve .grid {fill: none; stroke: var(--line); stroke-width: 1}
 .curve text {fill: currentColor; font: 12px system-ui}
-.curve .plot {fill: none; stroke: var(--blue); stroke-width: 2.25; stroke-linejoin: round}
-.curve .right {stroke: var(--ink); stroke-dasharray: 5 4}
+.curve .plot {fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linejoin: round}
+.curve .right {stroke: var(--muted); stroke-dasharray: 5 4}
 .actions {gap: 10px}
 .actions button {flex: 1; padding: 0 8px}
 .actions svg {width: 18px}
@@ -177,15 +188,15 @@ footer {border-top: 1px solid var(--line); padding: 18px 0 max(20px,env(safe-are
 .hints span {gap: 7px}
 .hints svg {width: 16px; height: 16px}
 footer a {color: var(--muted); text-decoration: none; padding: 7px 0}
-footer a:hover {color: var(--blue); text-decoration: underline}
-#drop {display: grid; place-items: center; position: fixed; inset: 14px; border: 3px dashed var(--blue); border-radius: 18px; color: var(--blue); font-size: 1.45rem; font-weight: 650; background: var(--soft); pointer-events: none; z-index: 3}
+footer a:hover {color: var(--accent); text-decoration: underline}
+#drop {display: grid; place-items: center; position: fixed; inset: 14px; border: 3px dashed var(--accent); border-radius: 18px; color: var(--accent); font-size: 1.45rem; font-weight: 650; background: var(--soft); pointer-events: none; z-index: 3}
 .issue {display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); color: var(--danger); padding: 12px 16px; font-size: .925rem; border: 1px solid currentColor; border-radius: 12px; margin-top: 12px; overflow-wrap: anywhere}
 dialog {
   width: min(94vw, 570px); max-width: none; max-height: 92dvh; overflow: hidden; padding: 0;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 20px;
 }
 dialog[open] {display: flex; flex-direction: column}
-dialog::backdrop {background: rgba(4,10,22,.6)}
+dialog::backdrop {background: rgba(7,7,8,.6)}
 body:has(dialog[open]) {overflow: hidden}
 .modal-top,.modal-foot {flex: none; padding: 12px 24px; border-bottom: 1px solid var(--line)}
 .modal-top h2 {font-size: 1.25rem}
@@ -208,7 +219,7 @@ textarea {display: block; width: 100%; height: 105px; max-height: 30vh; resize: 
 #choice {max-width: 63%}
 #choice-row,#importer {font-weight: 540; font-size: .94rem}
 #review {padding-bottom: 10px}
-#review #warning {color: var(--blue); margin-bottom: 12px}
+#review #warning {color: var(--accent); margin-bottom: 12px}
 .values {display: flex; gap: 8px; background: var(--bg); padding: 12px; border-radius: 9px; margin: 9px 0}
 .values span {flex: 1; font-size: .84rem; color: var(--muted)}
 .values b {color: var(--ink); font-size: .98rem; margin-top: 4px; display: block}
@@ -312,6 +323,7 @@ textarea {display: block; width: 100%; height: 105px; max-height: 30vh; resize: 
   .switch[aria-checked=true]::before {outline: 2px solid Highlight}
   .switch:focus-visible::before {outline: 3px solid Highlight; outline-offset: 3px}
   .curve .plot {stroke: CanvasText}
+  .slider::before {background: GrayText}
   .slider::after {background: Highlight}
 }
 @media (prefers-reduced-motion: reduce) {

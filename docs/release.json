@@ -17,17 +17,18 @@
   },
   "worklet": "f17c52586552314b958ff9aa3a010b5c57d24e3b781618ad76daf42d810d5c01",
   "source_files": {
-    "index.html": "0acd5dd8a250a634ffbf9c77790df59cf9a89ff58c8c699fb0bcf416c8310f2f",
+    "index.html": "6ac0680559a89339d8e01053f9de4c858a905a9cc3d1604f476c8e18d1ff77b8",
     "app/editor.mjs": "192d917b38fa5f600f229fbdef0bffc6c6d08581236883a7d8ef1e5bc38f2604",
     "app/main.mjs": "c9fe3912d489f7d4d6b6c4350c9fad0430906e3016c340abb903fb083ac99e51",
     "app/metadata.mjs": "21a7e3855bb5ca2b0b50417f7f80bb5c6378d4f0b4435a2dd3aea1a8b55cf74c",
     "app/pin.mjs": "57f28165683a17c5fce39be9ea628ff6a735f929523c0e2328c6b9359fd3d262",
-    "app/player.css": "07e117a0e5822cd10ab79c671c7b029597db9185a7b85fec464a5ce80f0bf590",
+    "app/player.css": "a383ce097f340fae6eeba304dee13424939aeb63c086fbda96be1d7b45504b66",
     "app/player.mjs": "4874dd76f7240edcb900b48314db54cfd3ae7541eefa093320119bcb8d140f00",
     "app/sound.mjs": "2aedb31f1e75ddc1e7ea1fabb0ed0b105370cc458dea2711b2ac0e38afab38b1",
     "app/worklet.js": "f17c52586552314b958ff9aa3a010b5c57d24e3b781618ad76daf42d810d5c01",
     "assets/cover.svg": "30820241ebc81a363595f5c0ea2337c04b09b7cde69b3ad2058f5aafd3977fc3",
+    "assets/diamond.svg": "b6ddd8c14198b5061866dbabed62a11f7c1453be6344b28da5b468ea6f183da1",
     "assets/mark.svg": "eeb5c7752990d7c70d4d0cdba6ab17e2bcc1e7d4a71954f3598b0cc6f539c53d"
   },
-  "library_manifest": "33e3d0e34661f85594672377532974fa8325e2a9b75f65b23212dd77b6c523a9"
+  "library_manifest": "c064803bfca1e9b82df1c059eee785ee2ab7b0d194915b53e3fa2682fd672628"
 }
