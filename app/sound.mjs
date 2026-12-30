@@ -52,7 +52,9 @@ export class Sound {
   atRate(engine, before, after) {
     if (before === after || !this.eq.auto || !this.eq.enabled) return false;
     const previous = this.trim(engine, before);
-    if (this.trim(engine, after) <= previous+1e-8) return false;
+    // Response calculations can differ by a fraction of a microdecibel
+    // across rates even when the peak is effectively unchanged.
+    if (this.trim(engine, after) <= previous+1e-6) return false;
     this.eq.auto = false;
     this.eq.preamp = previous;
     return true;

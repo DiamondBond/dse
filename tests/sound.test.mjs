@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Sound} from '../app/sound.mjs';
+import {playbackContext} from '../app/player.mjs';
 import {pin} from '../app/pin.mjs';
 import {inspect} from '../app/metadata.mjs';
 
@@ -10,6 +11,39 @@ const read=f=>readFileSync(new URL('../'+pin.folder+'/'+f,import.meta.url));
 const module=new WebAssembly.Module(read('dse.wasm'));
 const engine=new Engine(module);
 engine.load(rooms.map(read));
+
+test('only attach to supported contexts and prefer the source family on fallback',()=>{
+  const closed=[];
+  let device=48000, ignoreRate=false;
+  class Context {
+    constructor({sampleRate}) {
+      this.sampleRate=ignoreRate ? device : sampleRate || device;
+    }
+    async close() { closed.push(this.sampleRate); }
+  }
+  assert.equal(playbackContext(44100,Context).sampleRate,48000);
+  assert.deepEqual(closed,[]);
+  device=96000;
+  assert.equal(playbackContext(44100,Context).sampleRate,44100);
+  assert.equal(playbackContext(96000,Context).sampleRate,48000);
+  assert.deepEqual(closed,[96000,96000]);
+  ignoreRate=true;
+  assert.throws(()=>playbackContext(44100,Context),/Retry/);
+  assert.equal(closed.length,5);
+  device=44100;
+  assert.equal(playbackContext(48000,Context).sampleRate,44100);
+});
+test('rate changes keep Auto through rounding noise but hold real cuts',()=>{
+  const s=new Sound();
+  const cases=JSON.parse(readFileSync(new URL('vectors/cases.json',import.meta.url)));
+  s.eq=engine.parse(cases.find(c=>c.id==='peq-studio').events[0].eq);
+  assert.equal(s.atRate(engine,48000,44100),false);
+  assert.equal(s.eq.auto,true);
+  const different={response:(_,rate)=>({suggested:rate===44100?-8:-6})};
+  assert.equal(s.atRate(different,44100,48000),true);
+  assert.equal(s.eq.auto,false);
+  assert.equal(s.eq.preamp,-8);
+});
 
 test('new sessions use Auto at unity, then follow the EQ response',()=>{
   const s=new Sound();

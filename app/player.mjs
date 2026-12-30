@@ -37,6 +37,27 @@ async function loadEngine() {
 
 const decodeError = 'This browser can’t play that file. Choose a stereo WAV or MP3.';
 
+// Prefer the device's normal context. If it runs outside the two qualified
+// rates, try the track's rate family before binding the media element.
+// A media element can only be bound once, even after closing its context.
+export function playbackContext(rate, Context = AudioContext) {
+  const family = [11025,22050,44100,88200,176400,352800].includes(rate) ? 44100 : 48000;
+  for (const sampleRate of [undefined, family, family === 44100 ? 48000 : 44100]) {
+    let ctx;
+    try {
+      const options = {latencyHint:'interactive'};
+      if (sampleRate) options.sampleRate = sampleRate;
+      ctx = new Context(options);
+    } catch (error) {
+      if (error.name === 'NotSupportedError') continue;
+      throw error;
+    }
+    if (ctx.sampleRate === 44100 || ctx.sampleRate === 48000) return ctx;
+    ctx.close().catch(() => {});
+  }
+  throw new Error('DSE needs a 44.1 or 48 kHz audio context. Change the output rate and press Retry.');
+}
+
 // A single MediaElementAudioSourceNode is created for the life of the audio
 // element. It cannot reach the destination except through DSE and master.
 export class LocalPlayer {
@@ -306,18 +327,22 @@ export class LocalPlayer {
       if (!this.context) {
         if (!window.AudioContext || !window.AudioWorkletNode)
           throw new Error('A browser with Web Audio and AudioWorklet is required.');
-        const ctx = this.context = new AudioContext({latencyHint:'interactive'});
-        this.source = ctx.createMediaElementSource(this.media);
-        this.master = ctx.createGain();
-        this.master.gain.value = 0;
-        this.master.connect(ctx.destination);
+        const ctx = playbackContext(this.track.rate);
+        try {
+          const master = ctx.createGain();
+          master.gain.value = 0;
+          master.connect(ctx.destination);
+          this.source = ctx.createMediaElementSource(this.media);
+          this.master = master;
+          this.context = ctx;
+        } catch (error) {
+          ctx.close().catch(() => {});
+          throw error;
+        }
         ctx.onstatechange = () => {
           if ((ctx.state === 'interrupted' || ctx.state === 'suspended') &&
               this.phase === 'playing') this.pause();
         };
-      }
-      if (![44100,48000].includes(this.rate)) {
-        throw new Error(`DSE needs 44.1 or 48 kHz. The current audio context uses ${this.rate} Hz.`);
       }
       const resume = this.context.resume();
       this.changed();

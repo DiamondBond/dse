@@ -1,5 +1,5 @@
-import {LocalPlayer} from './player.mjs';
-import {Sound, db, drawResponse, modes, rateLabel} from './sound.mjs';
+import {LocalPlayer} from './player.mjs?v=5';
+import {Sound, db, drawResponse, modes, rateLabel} from './sound.mjs?v=5';
 import {confirmCut, setupEditor} from './editor.mjs';
 import {pin} from './pin.mjs';
 
