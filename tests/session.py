@@ -86,6 +86,11 @@ def run(d, url, files):
     yes("document.querySelector('#import')?.disabled===false", 20)
     js("window.el=id=>document.getElementById(id)")
     yes(
+        "document.title==='DSE' && el('auto').getAttribute('aria-pressed')==='true' && "
+        "!el('auto').disabled && el('manual').getAttribute('aria-pressed')==='false' && "
+        "el('trim').disabled && el('trim-value').textContent==='0 dB'"
+    )
+    yes(
         "el('state').textContent==='DSE On · Spatial' && el('smart').value==='2' && el('contrast').value==='1' && el('dynamics').value==='3'"
     )
     for theme in range(2):
@@ -105,6 +110,14 @@ def run(d, url, files):
             click("#sheet .close")
             yes("document.activeElement===el('sound')")
     size(1420, 970)
+    click("#import")
+    setval("#text", "Filter: ON PK Fc 1000 Hz Gain 6 dB Q 1")
+    click("#preview")
+    yes("el('choice').value==='auto'")
+    click("#apply")
+    yes("el('trim').disabled && el('trim-value').textContent==='−6 dB'")
+    click("#manual")
+    yes("!el('trim').disabled && el('trim').value==='-6'")
     setval("#trim", -12)
     click("#import")
     setval("#text", "Preamp: -2 dB\nBadLine")

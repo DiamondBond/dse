@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://diamondbond.github.io/dse/"><img src="assets/readme-banner.svg" width="100%" alt="DSE. Hear DSE with your own music. The player with Spatial selected and headphone EQ controls visible."></a>
+  <a href="https://diamondbond.github.io/dse/"><img src="assets/readme-banner.svg" width="100%" alt="DSE. Spatial playback with Auto preamp and headphone EQ controls."></a>
 </p>
 
 <p align="center">
@@ -18,13 +18,14 @@
 
 The browser reads one local track at a time. Your music stays on your device. The player has no account, analytics, upload service or saved listening history.
 
-<details><summary>Screenshots</summary>
+<details>
+<summary>Screenshots</summary>
 
-![Desktop controls and player](assets/screenshots/desktop.png)
-
-<img src="assets/screenshots/phone.png" alt="Mobile layout with comparison controls" width="320">
-
-![Dark mode during playback](assets/screenshots/dark.png)
+<p align="center">
+  <a href="assets/screenshots/desktop.png"><img width="100%" src="assets/screenshots/desktop.png" alt="Desktop in light mode with Spatial and Auto preamp selected"></a>
+  <a href="assets/screenshots/dark.png"><img width="100%" src="assets/screenshots/dark.png" alt="Desktop in dark mode during playback"></a>
+  <a href="assets/screenshots/phone.png"><img width="320" src="assets/screenshots/phone.png" alt="Phone with playback and comparison controls"></a>
+</p>
 
 </details>
 
@@ -36,7 +37,7 @@ The browser reads one local track at a time. Your music stays on your device. Th
 | Spatial, Studio, Off | Select a wider room, a more focused room or keep DSE without either room. |
 | Match level | Measures the same non-silent second on both paths and lowers the louder one. |
 | Advanced DSE | Adjust width, dynamics and spectral contrast. |
-| Preamp | Apply a manual cut from −60 to 0 dB or estimate headroom with Auto. |
+| Preamp | Auto starts at 0 dB with flat EQ and adjusts for boosts. Choose Manual for a fixed cut from −60 to 0 dB. |
 | Parametric EQ | Review compatible Equalizer APO or AutoEq text, or edit up to 30 bands. |
 | Reset DSE | Restore the Spatial defaults while keeping your correction and preamp. |
 

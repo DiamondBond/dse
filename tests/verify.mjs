@@ -1,7 +1,8 @@
 // Local test-only probes. No capture or diagnostic port is present in the player.
 import {pin} from '../app/pin.mjs';
+import {Sound} from '../app/sound.mjs';
 const base = '../'+pin.folder+'/';
-const {Engine, defaults, rooms} = await import(base+'dse.mjs');
+const {Engine, rooms} = await import(base+'dse.mjs');
 const report = document.getElementById('results');
 const fetchBytes = async file => {
   const res = await fetch(file);
@@ -54,7 +55,9 @@ async function verify(engine, test, off) {
   const input = await unpack(test.input);
   const {rate, frames} = test;
   const event = test.events[0];
-  const settings = defaults(event.renderer);
+  const sound = new Sound();
+  sound.preset(event.renderer);
+  const {settings} = sound.selection();
   if (event.eq) settings.eq = engine.parse(event.eq);
   engine.init(settings, rate, !off);
   const ctx = new OfflineAudioContext(6,frames,rate);

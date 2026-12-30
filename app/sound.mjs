@@ -18,7 +18,7 @@ export function rateLabel(rate) { return (rate/1000)+' kHz'; }
 // independent lifetimes from DSE power, preset selection and Reset DSE.
 export class Sound {
   constructor() {
-    this.eq = {enabled:true, auto:false, preamp:0, balance:0, bands:[]};
+    this.eq = {enabled:true, auto:true, preamp:0, balance:0, bands:[]};
     this.reset();
   }
 

@@ -6,14 +6,30 @@ import {pin} from '../app/pin.mjs';
 import {inspect} from '../app/metadata.mjs';
 
 const {Engine,rooms}=await import('../'+pin.folder+'/dse.mjs');
-const read=f=>readFileSync(pin.folder+'/'+f);
+const read=f=>readFileSync(new URL('../'+pin.folder+'/'+f,import.meta.url));
 const module=new WebAssembly.Module(read('dse.wasm'));
 const engine=new Engine(module);
 engine.load(rooms.map(read));
 
+test('new sessions use Auto at unity, then follow the EQ response',()=>{
+  const s=new Sound();
+  assert.equal(s.selection().settings.eq.auto,true);
+  for (const rate of [44100,48000]) {
+    assert.equal(s.trim(engine,rate),0);
+    engine.init(s.selection().settings,rate);
+    engine.audio.set([.25,-.5]);
+    assert.equal(engine.exports.render(1),0);
+    assert.deepEqual([...engine.tap.slice(0,2)],[.25,-.5]);
+  }
+  s.eq.bands=engine.parse('Filter: ON PK Fc 1000 Hz Gain 6 dB Q 1').bands;
+  assert.ok(Math.abs(s.trim(engine,48000)+6)<.001);
+  s.reset();
+  assert.equal(s.eq.auto,true);
+});
 test('fresh session and reset keep correction independent',()=>{
   const s=new Sound();
   assert.deepEqual([s.mode,s.smart,s.width,s.dynamics,s.contrast,s.enabled,s.match],[3,2,130,3,1,true,false]);
+  s.eq.auto=false;
   s.eq.preamp=-12;
   s.preset(4);
   assert.deepEqual([s.width,s.dynamics,s.contrast],[115,0,0]);
@@ -21,10 +37,11 @@ test('fresh session and reset keep correction independent',()=>{
   assert.equal(s.contrast,0);
   s.reset();
   assert.equal(s.mode,3);
+  assert.equal(s.eq.auto,false);
   assert.equal(s.eq.preamp,-12);
 });
 test('first sample receives exactly one trim with no bands',()=>{
-  const s=new Sound(); s.eq.preamp=-12;
+  const s=new Sound(); s.eq.auto=false; s.eq.preamp=-12;
   engine.init(s.selection().settings,48000);
   engine.audio.set([1,-1]);
   assert.equal(engine.exports.render(1),0);

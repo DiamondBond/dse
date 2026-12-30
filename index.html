@@ -110,11 +110,11 @@
             <div class="row">
               <h3><label for="trim">Preamp</label></h3>
               <div class="segments small" role="group" aria-label="Preamp mode">
-                <button id="manual" aria-pressed="true">Manual</button><button id="auto" aria-pressed="false">Auto</button>
+                <button id="manual" aria-pressed="false">Manual</button><button id="auto" aria-pressed="true" disabled>Auto</button>
               </div>
             </div>
-            <div class="row range"><input type="range" min="-60" max="0" step=".1" value="0" id="trim"><output for="trim" id="trim-value">0 dB</output></div>
-            <div class="hint" id="suggestion">Set an input cut before playback.</div>
+            <div class="row range"><input type="range" min="-60" max="0" step=".1" value="0" id="trim" disabled><output for="trim" id="trim-value">0 dB</output></div>
+            <div class="hint" id="suggestion">Auto never boosts. No active bands.</div>
           </div>
           <div class="section">
             <div class="row">
