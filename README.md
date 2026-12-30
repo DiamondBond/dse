@@ -16,8 +16,6 @@
 2. **Press Play** to hear Spatial through headphones or IEMs.
 3. **Compare** by switching DSE off and on. Your position, EQ, preamp and volume stay in place.
 
-The browser reads one local track at a time. Your music stays on your device. The player has no account, analytics, upload service or saved listening history.
-
 <details>
 <summary>Screenshots</summary>
 
