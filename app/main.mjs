@@ -8,8 +8,9 @@ const mobile = matchMedia('(max-width: 820px)');
 const scheme = matchMedia('(prefers-color-scheme: dark)');
 const sound = new Sound();
 const player = new LocalPlayer(() => sound.selection(), render);
+const artwork = $('art');
 let appearance, dirty = true, lastRate = 48000, engineReady = false, muted = .65, scrubbing = false;
-let art = '', lastTitle = '', animation = 0;
+let lastTitle = '', animation = 0;
 
 function setText(id, value) {
   if ($(id).textContent !== value) $(id).textContent = value;
@@ -113,10 +114,13 @@ function render() {
   if (!!player.engine !== engineReady) { engineReady = !!player.engine; dirty = true; }
   if (dirty) updateSound();
 
-  const currentArt = track?.art || 'assets/cover.svg';
-  if (art !== currentArt) {
-    art = currentArt;
-    $('art').src = art;
+  // Keep the local cover loaded between tracks, including while offline.
+  const currentArt = track?.art || null;
+  if (artwork.getAttribute('src') !== currentArt) {
+    $('cover').hidden = false;
+    artwork.hidden = true;
+    if (currentArt) artwork.src = currentArt;
+    else artwork.removeAttribute('src');
   }
   const title = track?.title || track?.name || (mobile.matches ? 'Choose a song' : 'Drop a song here');
   if (lastTitle !== title) {
@@ -128,7 +132,7 @@ function render() {
     'Your music stays on this device';
   setText('artist',artist);
   $('artist').title = artist;
-  $('art').alt = track?.art ? 'Cover for '+title : '';
+  artwork.alt = currentArt ? 'Cover for '+title : '';
   const openLabel = track ? 'Open another song' : 'Open a song';
   const short = track && mobile.matches && innerWidth < 440 ? 'Open another' : openLabel;
   const open = $('open').querySelector('span');
@@ -212,7 +216,11 @@ $('file').onchange = event => {
   event.target.value = '';
   if (file) player.open(file);
 };
-$('art').onerror = () => { if (art !== 'assets/cover.svg') $('art').src = 'assets/cover.svg'; };
+artwork.onload = () => {
+  if (artwork.currentSrc !== player.track?.art) return;
+  $('cover').hidden = true;
+  artwork.hidden = false;
+};
 $('retry').onclick = () => {
   if (player.problem && player.recovery === 'file') $('file').click();
   else player.retry();

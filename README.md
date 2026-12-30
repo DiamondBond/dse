@@ -24,7 +24,6 @@ The browser reads one local track at a time. Your music stays on your device. Th
 <p align="center">
   <a href="assets/screenshots/desktop.png"><img width="100%" src="assets/screenshots/desktop.png" alt="Desktop in light mode with Spatial and Auto preamp selected"></a>
   <a href="assets/screenshots/dark.png"><img width="100%" src="assets/screenshots/dark.png" alt="Desktop in dark mode during playback"></a>
-  <a href="assets/screenshots/phone.png"><img width="320" src="assets/screenshots/phone.png" alt="Phone with playback and comparison controls"></a>
 </p>
 
 </details>
@@ -67,6 +66,6 @@ Open [localhost](http://127.0.0.1:8080/). The app has no installed JavaScript de
 
 ## Credits
 
-Contains the Diamond Sound Engine (DSE) by Diamond Bond, https://github.com/DiamondBond/q2-pod
+Contains the Diamond Sound Engine (DSE) by Diamond Bond, https://github.com/DiamondBond/libdse
 
 The standalone adaptation uses [GPL-3.0-only](LICENSE). See [notices](https://diamondbond.github.io/dse/docs/notices.html) for additional DSE and MIT Crossfeed terms, source archives and Jon Francombe’s University of Surrey IoSR room measurements and adaptations under CC BY 4.0.

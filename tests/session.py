@@ -16,6 +16,15 @@ def signals(root):
             f.writeframes(samples.tobytes() * 6)
     (root / "invalid.wav").write_text("Not audio")
     for ext in ("flac", "mp3", "m4a"):
+        # The MP3 has embedded artwork. Switching to the M4A must restore
+        # the local DSE cover, even with the network disconnected.
+        art = []
+        if ext == "mp3":
+            art = [
+                "-f", "lavfi", "-i", "color=white:s=32x32:d=0.04",
+                "-map", "0:a", "-map", "1:v", "-c:v", "png",
+                "-disposition:v", "attached_pic",
+            ]
         subprocess.run(
             [
                 "ffmpeg",
@@ -23,6 +32,7 @@ def signals(root):
                 "error",
                 "-i",
                 str(root / "2.wav"),
+                *art,
                 "-metadata",
                 "title=Test signal",
                 "-metadata",
@@ -65,6 +75,11 @@ def run(d, url, files):
             "Emulation.setDeviceMetricsOverride",
             dict(width=w, height=h, deviceScaleFactor=1, mobile=False),
         )
+        # A resize can finish before the media query moves Controls between
+        # the desktop panel and the phone sheet. Wait for the actual layout.
+        if js("return !!document.getElementById('controls')"):
+            host = "sheet" if w <= 820 else "sound-host"
+            yes(f"innerWidth==={w} && el('{host}').contains(el('controls'))")
 
     def load(file):
         d.find_element("id", "file").send_keys(str(files / file))
@@ -85,6 +100,12 @@ def run(d, url, files):
     d.get(url)
     yes("document.querySelector('#import')?.disabled===false", 20)
     js("window.el=id=>document.getElementById(id)")
+    default_cover = (
+        "!el('cover').hidden && el('art').hidden && el('cover').naturalWidth > 0 && "
+        "new URL(el('cover').currentSrc).pathname.endsWith('/assets/cover.svg')"
+    )
+    yes(default_cover)
+    yes("document.querySelector('.brand img').naturalWidth > 0")
     yes(
         "document.title==='DSE' && el('auto').getAttribute('aria-pressed')==='true' && "
         "!el('auto').disabled && el('manual').getAttribute('aria-pressed')==='false' && "
@@ -160,6 +181,14 @@ def run(d, url, files):
         yes(
             "el('play').title==='Pause' && el('seek').valueAsNumber>.15 && el('issue').hidden"
         )
+        if ext == "mp3":
+            yes(
+                "el('cover').hidden && !el('art').hidden && "
+                "el('art').currentSrc.startsWith('blob:') && el('art').naturalWidth===32 && "
+                "el('art').alt==='Cover for Test signal'"
+            )
+        else:
+            yes(default_cover)
         if ext == "wav":
             click("#power")
             yes("el('state').textContent.startsWith('DSE Off')")

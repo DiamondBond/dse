@@ -12,7 +12,7 @@ export const pin = {
     "studio-48000.wav": "7c7d16ac69ed9071b945c5baa8b735b61f35b9db3ad31009c9fe27b9aabad5dc",
     "studio-room-48000.wav": "44de768ad23db1fd34a9f89e0b8b7bd85f6cfe5e1d6efa6b89d96e371f37d360",
     "crossfeed-notice.txt": "721e5a1d2ee2694fab7447be11f0b16c113102babf733c98aea789f9b2d7e9f9",
-    "dse-notice.txt": "4be3f2e762ce662b1223752304064e01df3810ae54113701c805f195e02d37f0",
+    "dse-notice.txt": "4808ccd14d84dd34fb32f409ae15a5d1394a39c745bb71e738c34af3f6461616",
     "spatial-notice.txt": "0f923267d04e339c495f49a24dc47c7c4e39f786880423e78d3648b2fede250f",
     "studio-notice.txt": "49dba2b524df942a3798e90be2b4050e21715308e1a3ad505fa0c88cc09c3678"
   },
