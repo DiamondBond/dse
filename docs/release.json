@@ -17,7 +17,7 @@
   },
   "worklet": "f17c52586552314b958ff9aa3a010b5c57d24e3b781618ad76daf42d810d5c01",
   "source_files": {
-    "index.html": "3bf7a804fc4066f8fc1fc9cfe13fb51cb2b2c72b0fc6ac5b15419e813e94f84b",
+    "index.html": "f149f28aaab8c8bc76dfed3b3829b63354011b05c63ea82fda063864affa8059",
     "app/dark.css": "3b6640763d2b66afe73b7b8feeb4196729dbb6c5327d5b838dc1433fbcdb7e50",
     "app/editor.mjs": "192d917b38fa5f600f229fbdef0bffc6c6d08581236883a7d8ef1e5bc38f2604",
     "app/main.mjs": "fff4b866c9a577f5cf5a08e8f4ef97d26fad1ddc750e1e4a18a397e163dc4dfa",
