@@ -1,0 +1,397 @@
+/* Flat surfaces and system typography follow the Q2 Deck player. */
+:root {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --surface: #fff;
+  --ink: #17181b;
+  --muted: #626570;
+  --fill: #edeef2;
+  --hover: #e3e6ed;
+  --track: #d4d6de;
+  --line: #dfe1e6;
+  --blue: #215fd2;
+  --accent: #2565df;
+  --ink-on: white;
+  --soft: #e8effe;
+  --danger: #b3192d;
+  --art: clamp(270px, 43vh, 418px);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0d0f;
+  --surface: #18191d;
+  --ink: #f4f5f8;
+  --muted: #a9acb6;
+  --fill: #26282f;
+  --hover: #33353c;
+  --track: #454851;
+  --line: #303238;
+  --blue: #8ab4ff;
+  --accent: #356fe1;
+  --soft: #203150;
+  --danger: #ff9ba1;
+}
+* {box-sizing: border-box}
+[hidden], .mobile, .sprites {display: none !important}
+.sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+body {margin: auto; padding: 0 clamp(20px, 5vw, 72px); max-width: 1320px; min-height: 100svh; display: flex; flex-direction: column}
+h1,h2,h3,p {margin: 0}
+h1 {font-size: 1.25rem; letter-spacing: -.045em}
+h2 {font-size: 1.65rem; letter-spacing: -.042em; line-height: 1.23}
+h3 {font-size: 1.0625rem; letter-spacing: -.022em; line-height: 1.35}
+h1,h2,h3,b {font-weight: 680}
+button,input,select,textarea {font: inherit; color: inherit; margin: 0; min-width: 0}
+button,a,summary,input[type=range],select {touch-action: manipulation; -webkit-tap-highlight-color: transparent}
+button,summary,select,input[type=range] {cursor: pointer}
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 10px; border: 0; min-height: 42px; padding: 0 16px;
+  font-size: .90625rem; font-weight: 590; letter-spacing: -.012em; background: var(--fill);
+  transition: background-color .14s, color .14s;
+}
+button:not(:disabled):hover {background: var(--hover)}
+/* Transparent row controls get a text cue. Keep the pointer and keyboard
+   hit targets generous without painting a box tight against the label. */
+summary:hover,summary:hover svg,#sound:hover:not(:disabled) {color: var(--blue); background: transparent}
+button:active:not(:disabled) {opacity: .76}
+button:disabled,input:disabled {cursor: default; opacity: .48}
+:focus-visible {outline: 3px solid var(--blue); outline-offset: 3px}
+svg {width: 20px; height: 20px; stroke-width: 1.8; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none}
+a {color: var(--blue); text-underline-offset: .2em}
+.icon {width: 44px; height: 44px; min-height: 44px; padding: 0; background: transparent; border-radius: 50%; flex: none}
+.icon svg {width: 23px; height: 23px}
+button.primary, button[aria-pressed=true] {background: var(--accent); color: var(--ink-on)}
+button.primary:not(:disabled):hover,button[aria-pressed=true]:hover {background: #1b51bb}
+button.link {color: var(--blue); background: transparent; padding: 0 8px; min-height: 40px}
+button.link:not(:disabled):hover {background: transparent; text-decoration: underline; text-underline-offset: .2em}
+.link svg {width: 17px; height: 17px}
+.top,.brand,.tools,.hints,.hints span,nav,.row,footer,.actions,.volume,.transport,.times,.segments {
+  display: flex; align-items: center;
+}
+.top,footer,.times,.row {justify-content: space-between}
+.top {min-height: 80px; padding-top: env(safe-area-inset-top); gap: 12px; border-bottom: 1px solid var(--line)}
+.brand {gap: 11px}
+.tools {gap: 4px}
+#open {margin-right: 12px}
+main {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(50px, 8vw, 142px);
+  width: min(1030px, 100%); margin: auto; align-items: start;
+  padding: clamp(28px, 5vh, 72px) 0;
+}
+.deck {width: min(100%, 454px); margin: auto; text-align: center; min-width: 0}
+.art {position: relative; width: min(100%, var(--art)); aspect-ratio: 1; margin: auto; border-radius: 15px; overflow: hidden; background: #070708}
+.art img {width: 100%; height: 100%; object-fit: cover; display: block}
+.art::after {content:''; position: absolute; inset: 0; border: 1px solid rgba(128,128,128,.15); border-radius: inherit}
+.song {margin-top: 23px; line-height: 1.5; padding: 0 2px}
+.song h2 {font-size: 1.375rem; letter-spacing: -.038em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden}
+.song p {margin-top: 5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.timeline {margin-top: 12px}
+input[type=range] {
+  appearance: none; width: 100%; display: block; height: 36px; padding: 0;
+  --value: 0%; --tint: var(--blue); background: transparent;
+}
+input[type=range]::-webkit-slider-runnable-track {height: 5px; background: var(--track); border-radius: 5px}
+input[type=range]::-webkit-slider-thumb {
+  appearance: none; width: 15px; height: 15px; margin-top: -5px;
+  border-radius: 50%; background: var(--tint); border: 0;
+}
+input[type=range]::-moz-range-thumb {width: 15px; height: 15px; background: var(--tint); border-radius: 50%; border: 0}
+input[type=range]::-moz-range-track {height: 5px; background: var(--track); border-radius: 5px}
+/* An SVG-like fill without a gradient. Keep the native keyboard and touch range. */
+.slider {position: relative; min-width: 0; flex: 1}
+.slider::after {content: ''; pointer-events: none; position: absolute; inset: calc(50% - 2.5px) auto auto 0; height: 5px; width: var(--value); background: var(--tint, var(--blue)); border-radius: 6px}
+.slider:has(:disabled)::after {opacity: .48}
+.deck .slider,.deck input[type=range] {--tint: var(--ink)}
+.times,.volume,output,.hint,.secondary,small {font-size: .84375rem; color: var(--muted)}
+.times {font-size: .78125rem; gap: 4px; margin-top: -4px}
+.times span,.volume,output,.values,.number {font-variant-numeric: tabular-nums}
+#rate {font-size: .75rem; font-weight: 540}
+.transport {justify-content: center; gap: clamp(24px,4vw,48px); margin: 13px auto}
+.transport .icon svg {width: 26px; height: 26px}
+#play {width: 62px; height: 62px; border-radius: 50%; background: var(--ink); color: var(--surface); padding: 0}
+#play:hover:not(:disabled) {background: var(--accent); color: white}
+#play svg {width: 29px; height: 29px}
+.volume {gap: 12px; margin: 0 -3px 0 -10px}
+.volume .icon {color: var(--muted)}
+.volume .icon svg {width: 20px; height: 20px}
+.volume output {width: 42px; text-align: right}
+.row {gap: 12px; min-height: 44px}
+.sound {background: var(--surface); border-radius: 22px; padding: 23px clamp(21px,2.4vw,34px) 28px; min-width: 0; align-self: center}
+.wide .link {margin-right: -7px; font-size: .84rem}
+.compare {margin-top: 7px}
+.switch {
+  flex: none; padding: 0; width: 46px; height: 44px; position: relative;
+  border-radius: 22px; background: transparent;
+}
+.switch::before,.switch::after {content:''; position: absolute}
+.switch::before {background: var(--track); height: 26px; width: 44px; border-radius: 18px}
+.switch::after {background: white; height: 20px; width: 20px; border-radius: 50%; left: 4px; transition: transform .16s}
+.switch[aria-checked=true]::before {background: var(--accent)}
+.switch[aria-checked=true]::after {transform: translateX(18px)}
+.switch:hover:not(:disabled) {background: transparent}
+.switch:hover:not(:disabled)::before {filter: brightness(1.12)}
+.switch:focus-visible {outline: none}
+.switch:focus-visible::before {outline: 3px solid var(--blue); outline-offset: 3px}
+.segments {gap: 3px; border-radius: 11px; padding: 4px; background: var(--fill)}
+.segments button {flex: 1; min-height: 37px; padding: 0 8px; border-radius: 8px}
+.presets {margin-top: 6px}
+.hint {line-height: 1.45; margin-top: 7px}
+#pending {color: var(--blue); font-size: .84375rem; margin-top: 6px}
+#description {min-height: 1.45em; margin: 11px 0 8px}
+.setting,summary,.details {font-size: .9375rem; font-weight: 540}
+.secondary {margin-left: auto; font-weight: 450; text-align: right}
+summary {list-style: none; border-radius: 10px; margin-inline: -10px; padding-inline: 10px}
+summary::-webkit-details-marker {display: none}
+summary svg {flex: none; width: 16px; height: 16px; color: var(--muted)}
+details[open] summary svg {transform: rotate(90deg)}
+.details {background: var(--bg); border-radius: 12px; padding: 8px 15px; margin-top: 8px}
+.details .row {font-size: .875rem; gap: 8px; padding: 3px 0}
+.details select {max-width: 55%}
+.section {border-top: 1px solid var(--line); margin-top: 15px; padding-top: 13px}
+.small {padding: 3px; border-radius: 9px}
+.small button {min-height: 31px; min-width: 64px; font-size: .8125rem; padding: 0 10px; border-radius: 7px}
+.range {min-height: 38px; gap: 18px}
+.range output {font-size: .9375rem; font-weight: 600; color: var(--ink); min-width: 68px; text-align: right}
+#suggestion {margin-top: 0; font-size: .79rem}
+#bands:disabled {opacity: .83}
+.curve {margin: 6px 0 14px; overflow: hidden}
+.curve svg {width: 100%; height: auto; display: block; stroke: none; color: var(--muted); border-radius: 9px}
+.curve .grid {fill: none; stroke: var(--line); stroke-width: 1}
+.curve text {fill: currentColor; font: 12px system-ui}
+.curve .plot {fill: none; stroke: var(--blue); stroke-width: 2.25; stroke-linejoin: round}
+.curve .right {stroke: var(--ink); stroke-dasharray: 5 4}
+.actions {gap: 10px}
+.actions button {flex: 1; padding: 0 8px}
+.actions svg {width: 18px}
+footer {border-top: 1px solid var(--line); padding: 18px 0 max(20px,env(safe-area-inset-bottom)); font-size: .8125rem; color: var(--muted); gap: 12px}
+.hints,nav {gap: 22px}
+.hints span {gap: 7px}
+.hints svg {width: 16px; height: 16px}
+footer a {color: var(--muted); text-decoration: none; padding: 7px 0}
+footer a:hover {color: var(--blue); text-decoration: underline}
+#drop {display: grid; place-items: center; position: fixed; inset: 14px; border: 3px dashed var(--blue); border-radius: 18px; color: var(--blue); font-size: 1.45rem; font-weight: 650; background: var(--soft); pointer-events: none; z-index: 3}
+.issue {display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); color: var(--danger); padding: 12px 16px; font-size: .925rem; border: 1px solid currentColor; border-radius: 12px; margin-top: 12px; overflow-wrap: anywhere}
+dialog {
+  width: min(94vw, 570px); max-width: none; max-height: 92dvh; overflow: hidden; padding: 0;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 20px;
+}
+dialog[open] {display: flex; flex-direction: column}
+dialog::backdrop {background: rgba(4,10,22,.6)}
+body:has(dialog[open]) {overflow: hidden}
+.modal-top,.modal-foot {flex: none; padding: 12px 24px; border-bottom: 1px solid var(--line)}
+.modal-top h2 {font-size: 1.25rem}
+.modal-top .icon {margin-right: -12px}
+.modal-foot {padding: 16px 24px; border: 0; border-top: 1px solid var(--line)}
+.body {padding: 20px 24px; overflow-y: auto; overscroll-behavior: contain}
+#confirm-message {margin-top: 12px}
+.prose {font-size: .96rem; line-height: 1.6; overflow-wrap: anywhere}
+.prose h3:not(:first-child) {margin-top: 20px}
+.prose p {margin-top: 8px}
+#editor {width: min(94vw, 770px)}
+#editor .body {padding-top: 8px}
+#editor .hint {font-size: .82rem}
+#editor .curve {max-width: 510px; margin: 12px auto 0}
+#editor .row.hint {min-height: 24px; margin: 0 auto 16px; max-width: 510px}
+#editor #eq-error {margin-bottom: 10px}
+select,textarea,input[type=number] {border: 1px solid var(--track); padding: 6px 9px; background: var(--surface); border-radius: 7px; max-width: 100%; font-size: .91rem}
+select,input[type=number] {min-height: 37px}
+textarea {display: block; width: 100%; height: 105px; max-height: 30vh; resize: vertical; margin: 5px 0 9px; font: .875rem/1.55 ui-monospace, monospace}
+#choice {max-width: 63%}
+#choice-row,#importer {font-weight: 540; font-size: .94rem}
+#review {padding-bottom: 10px}
+#review #warning {color: var(--blue); margin-bottom: 12px}
+.values {display: flex; gap: 8px; background: var(--bg); padding: 12px; border-radius: 9px; margin: 9px 0}
+.values span {flex: 1; font-size: .84rem; color: var(--muted)}
+.values b {color: var(--ink); font-size: .98rem; margin-top: 4px; display: block}
+.band {display: grid; grid-template-columns: 36px 1.2fr 1fr 1.1fr 1fr .85fr 36px; gap: 7px; align-items: end; border-top: 1px solid var(--line); padding: 12px 0}
+.band label {font-size: .77rem; color: var(--muted)}
+.band input,.band select {width: 100%; height: 40px; margin-top: 4px; color: var(--ink); padding: 5px}
+.band .checkbox {display: flex; align-items: center; flex-direction: column}
+.band input[type=checkbox] {width: 19px; accent-color: var(--accent)}
+.band .icon {width: 36px; min-height: 40px; height: 40px}
+.band input:invalid {border-color: var(--danger)}
+@media (min-width: 821px) and (max-height: 845px) {
+  .top {min-height: 68px}
+  main {padding: 22px 0}
+  .sound {padding-top: 15px; padding-bottom: 20px}
+  .section {padding-top: 8px; margin-top: 10px}
+  .compare {margin-top: 0}
+  .song {margin-top: 18px}
+  .curve {margin-top: 2px; margin-bottom: 10px}
+  .transport {margin: 9px auto}
+  footer {padding-top: 11px; padding-bottom: 12px}
+}
+@media (max-width: 1010px) {
+  main {gap: 5vw}
+  .sound {padding-left: 20px; padding-right: 20px}
+  .actions button {font-size: .86rem; gap: 6px}
+  .hints,nav {gap: 14px}
+}
+@media (max-width: 820px) {
+  body {max-width: 610px; padding: 0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+  .top {min-height: 69px; gap: 5px}
+  .brand {gap: 7px}
+  .brand img {width: 27px; height: 27px}
+  h1 {font-size: 1.05rem}
+  .tools {gap: 0; margin-right: -7px}
+  .tools .icon {height: 42px; width: 40px}
+  #open {font-size: .84rem; margin-right: 5px; gap: 6px; padding: 0 12px}
+  main {display: flex; flex-direction: column; align-items: center; gap: 15px; padding: 24px 0 20px}
+  .wide {display: none}
+  .mobile {display: flex !important}
+  .deck,.sound {width: min(100%, 436px); margin: 0}
+  .art {width: min(100%, 38svh, 372px); border-radius: 12px}
+  .song {margin-top: 16px}
+  .song h2 {font-size: 1.24rem}
+  .song p {font-size: .94rem; margin-top: 2px}
+  .timeline {margin-top: 3px}
+  .transport {margin: 10px auto 3px; gap: 38px}
+  #play {width: 56px; height: 56px}
+  .volume {margin-bottom: -2px}
+  .sound {padding: 10px 15px 5px; border-radius: 16px}
+  .compare {margin: 0}
+  .presets {margin-top: 1px}
+  #description {display: none}
+  #sound {width: calc(100% + 16px); text-align: left; background: transparent; gap: 7px; padding: 0 8px; margin: 5px -8px 0; min-height: 47px}
+  #summary {font-size: .84rem; font-weight: 450; color: var(--muted); margin-left: auto}
+  #sound svg:last-child {width: 16px; color: var(--muted)}
+  #reset-mobile {margin: 12px auto 0}
+  footer {flex-direction: column; gap: 5px; font-size: .78rem; border: 0; padding-top: 0}
+  nav {flex-wrap: wrap; justify-content: center; gap: 4px 14px}
+  .hints {justify-content: center; gap: 6px 15px; flex-wrap: wrap}
+  #sheet,#editor,#about {width: min(100%,600px); margin: auto auto 0; border-radius: 21px 21px 0 0; padding-bottom: env(safe-area-inset-bottom)}
+  .modal-top,.modal-foot {padding: 10px 18px}
+  .body {padding: 10px 18px 20px}
+  .band {grid-template-columns: 1fr 1fr 1fr; gap: 9px}
+  .band label:nth-child(2) {grid-column: 2; grid-row: 1}
+  .band label:nth-child(3) {grid-column: 3; grid-row: 1}
+  .band .icon {grid-row: 1; grid-column: 1; justify-self: end}
+  .band .checkbox {grid-row: 1; grid-column: 1; justify-self: start; width: 44px}
+  select,textarea,input[type=number] {font-size: 16px}
+  .actions button, .segments button {min-height: 42px}
+  .small button {min-height: 37px}
+}
+@media (max-width: 470px) {
+  #open span {max-width: 96px; line-height: 1.13}
+  #open {min-height: 40px; padding: 0 10px; margin-right: 1px}
+  .hints {flex-direction: column}
+  .band .checkbox {width: 35px}
+}
+@media (max-width: 380px) {
+  body {padding-left: 13px; padding-right: 13px}
+  .top {min-height: 64px}
+  .brand img {width: 24px; height: 24px}
+  .brand h1 {font-size: .96rem}
+  #open svg {display: none}
+  #open {font-size: .8rem; padding: 0 8px}
+  .tools .icon {width: 36px}
+  .sound {padding-left: 12px; padding-right: 12px}
+  .actions button {font-size: .8rem; gap: 4px}
+  .actions button svg {display: none}
+  .row {gap: 7px}
+  .details {padding: 6px 9px}
+  .values {padding: 9px; flex-wrap: wrap}
+  .values span {flex-basis: 40%}
+  .band .checkbox {width: 28px}
+  .modal-foot button {padding: 0 9px}
+  .secondary {font-size: .75rem}
+}
+@media (forced-colors:active) {
+  button,dialog,.art,.sound {border: 1px solid ButtonText}
+  button[aria-pressed=true] {outline: 3px solid Highlight; outline-offset: -4px}
+  .switch::after {background: ButtonText}
+  .switch[aria-checked=true]::before {outline: 2px solid Highlight}
+  .switch:focus-visible::before {outline: 3px solid Highlight; outline-offset: 3px}
+  .curve .plot {stroke: CanvasText}
+  .slider::after {background: Highlight}
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {transition: none !important; scroll-behavior: auto !important}
+}
+.curve.bypassed .plot {opacity: .45}
+/* Keep comparison and the Sound sheet entry together on short screens. */
+@media (min-width: 821px) and (max-height: 970px) {
+  main {padding-block: clamp(16px, calc(20vh - 150px), 44px)}
+  footer {padding-block: 11px 12px}
+}
+@media (min-width: 821px) and (max-height: 795px) {
+  .top {min-height: 62px}
+  .sound {padding-top: 10px; padding-bottom: 16px}
+  .section {margin-top: 6px; padding-top: 6px}
+  .curve {margin: 1px 0 9px}
+  #response svg {max-height: 86px}
+  .song {margin-top: 12px}
+  .timeline {margin-top: 6px}
+  .transport {margin: 6px auto}
+}
+@media (max-width: 820px) {
+  .art {width: clamp(144px, min(38svh, 100svh - 533px), 372px); max-width: 100%}
+}
+@media (max-width: 820px) and (max-height: 730px) {
+  main {gap: 8px; padding-block: 11px}
+  .top {min-height: 55px}
+  .song {margin-top: 8px}
+  .song h2 {font-size: 1.1rem}
+  .song p {font-size: .85rem}
+  .transport {margin: 3px 0 0; gap: 24px}
+  #play {width: 47px; height: 47px}
+  .volume {margin-block: -2px -4px}
+  .timeline {margin-top: 0}
+  .sound {padding-top: 3px; padding-bottom: 0}
+  #sound {margin: 0; min-height: 44px}
+  .art {width: clamp(100px, min(39svh, 100svh - 459px), 280px)}
+}
+@media (max-width: 820px) and (max-height: 580px) {
+  .art {width: 88px}
+}
+/* Research and playback share the first screen, including on a phone. */
+.brand h1 {font-size: 1.42rem; font-weight: 760; letter-spacing: -.04em}
+.reference {margin-left: auto; gap: 9px}
+.reference a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  font-size: .90625rem; font-weight: 590; letter-spacing: -.012em; text-decoration: none;
+  min-height: 42px; padding: 0 16px; border-radius: 10px;
+}
+.reference a:hover {background: var(--hover)}
+.reference svg {width: 18px; height: 18px}
+@media (min-width: 821px) and (max-width: 932px) {
+  .top {gap: 7px}
+  .reference {gap: 7px}
+  .reference a,#open {padding-inline: 11px; font-size: .86rem}
+  #open {margin-right: 0}
+  .tools {gap: 0}
+}
+@media (max-width: 820px) {
+  .top {display: grid; grid-template-columns: 1fr auto; padding-block: max(9px, env(safe-area-inset-top)) 12px; row-gap: 7px}
+  .brand h1 {font-size: 1.22rem}
+  .tools {grid-row: 1; grid-column: 2}
+  .reference {grid-column: 1/-1; width: 100%; gap: 9px}
+  .reference a {flex: 1; padding-inline: 6px; gap: 7px; font-size: .875rem}
+  main {padding-top: 18px}
+  .art {width: clamp(135px, min(37svh, 100svh - 568px), 358px)}
+}
+@media (max-width: 820px) and (max-height: 730px) {
+  .top {padding-block: 5px 8px; row-gap: 4px}
+  .reference a {min-height: 38px}
+  .art {width: clamp(94px, min(36svh, 100svh - 487px), 248px)}
+  main {padding-top: 11px}
+}
+@media (max-width: 380px) {
+  .reference a {font-size: .8rem; gap: 5px}
+  .reference svg {width: 16px}
+  .brand h1 {font-size: 1.02rem}
+}
+.empty .hints span:first-child {display: none}
+
+.project-links {display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 0 20px; margin-top: 8px}
+.project-links a {display: inline-flex; align-items: center; min-height: 40px; text-underline-offset: .22em}

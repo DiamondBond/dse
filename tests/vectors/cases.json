@@ -1,0 +1,138 @@
+[
+  {
+    "id": "first-second-128",
+    "rate": 48000,
+    "mode": "spatial",
+    "frames": 48000,
+    "reads": [
+      128
+    ],
+    "events": [
+      {
+        "frame": 0,
+        "renderer": 3,
+        "flags": 18424,
+        "eq": "",
+        "gain": 1
+      }
+    ],
+    "drain": false,
+    "tail": 0,
+    "input": "7d8f2c60164b6b03a1ed6636d5267928610a97985444b0765c71df91bb9a37e0",
+    "tap": "7d8f2c60164b6b03a1ed6636d5267928610a97985444b0765c71df91bb9a37e0",
+    "output": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+    "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "peak_frame_left": 14068,
+    "peak_bits": [
+      "3d76e309",
+      "bcd93239"
+    ],
+    "raw": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784"
+  },
+  {
+    "id": "studio-44100",
+    "rate": 44100,
+    "mode": "studio",
+    "frames": 44100,
+    "reads": [
+      1,
+      511,
+      17,
+      1024,
+      4037,
+      4096,
+      177,
+      2048,
+      3
+    ],
+    "events": [
+      {
+        "frame": 0,
+        "renderer": 4,
+        "flags": 504,
+        "eq": "",
+        "gain": 1
+      }
+    ],
+    "drain": false,
+    "tail": 0,
+    "input": "d5f19644d7057af63420cfedb9e09ac2199bd255e362018f7f0bae50529fc50c",
+    "tap": "d5f19644d7057af63420cfedb9e09ac2199bd255e362018f7f0bae50529fc50c",
+    "output": "d0c2667063b19a2f636672a12ee96a676bfeef17f8730c9cd850c2eb4405372f",
+    "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "peak_frame_left": 35184,
+    "peak_bits": [
+      "3d6e4a2a",
+      "bc4a90d1"
+    ],
+    "raw": "d0c2667063b19a2f636672a12ee96a676bfeef17f8730c9cd850c2eb4405372f"
+  },
+  {
+    "id": "peq-spatial",
+    "rate": 48000,
+    "mode": "spatial",
+    "frames": 16001,
+    "reads": [
+      128
+    ],
+    "events": [
+      {
+        "frame": 0,
+        "renderer": 3,
+        "flags": 18424,
+        "eq": "Preamp: -7.5 dB\nFilter 1: ON LS Fc 98 Hz Gain 4.5 dB Q 0.71\nChannel: R\nFilter: ON PK Fc 2200 Hz Gain -3.25 dB Q 2.3\nChannel: L\nFilter: ON HSC Fc 9000 Hz Gain 1.5 dB Q 0.6\n",
+        "gain": 1
+      }
+    ],
+    "drain": true,
+    "tail": 8740,
+    "input": "3ff54d7931f1c2540eced44b4474b378dc432684f004905f2b16593906224f05",
+    "tap": "bb8a8ee3d62ccc0ceff737d7789e87703165c99a9d14b6b8ec9a965d54490fcf",
+    "output": "ed9ebe4db8f5e8223be4aaffdcb46ffc46d197be0fa2aaf882f48cf2b546a856",
+    "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "peak_frame_left": 15369,
+    "peak_bits": [
+      "3cd78628",
+      "3b1c5e3e"
+    ],
+    "raw": "5d448bf1fd5db495d6324121d02dc7ba27fb7405c9019f4bc57387b7e72812b2"
+  },
+  {
+    "id": "peq-studio",
+    "rate": 44100,
+    "mode": "studio",
+    "frames": 16001,
+    "reads": [
+      1,
+      511,
+      17,
+      1024,
+      4037,
+      4096,
+      177,
+      2048,
+      3
+    ],
+    "events": [
+      {
+        "frame": 0,
+        "renderer": 4,
+        "flags": 504,
+        "eq": "Filter 1: ON LS Fc 98 Hz Gain 4.5 dB Q 0.71\nChannel: R\nFilter: ON PK Fc 2200 Hz Gain -3.25 dB Q 2.3\nChannel: L\nFilter: ON HSC Fc 9000 Hz Gain 1.5 dB Q 0.6\n",
+        "gain": 1
+      }
+    ],
+    "drain": true,
+    "tail": 8008,
+    "input": "3ff54d7931f1c2540eced44b4474b378dc432684f004905f2b16593906224f05",
+    "tap": "bbe2bc8118b2dcca0daca25a64ae8e5f9a82a386c5b16c69e1405ba0973f2b0b",
+    "output": "529e33d00872821534691b332e1000f7fbf7bf328e2ac3e2edadac57fea2009b",
+    "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "peak_frame_left": 14466,
+    "peak_bits": [
+      "3d16dd72",
+      "3c889326"
+    ],
+    "raw": "0ccc7de8f73175982abfec55d9f745fc4bb2057868e9426af16ddfa10fb06d07"
+  }
+]

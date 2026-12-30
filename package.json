@@ -1,0 +1,12 @@
+{
+  "name": "dse-player",
+  "version": "0.1.0-dev.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "test": "python3 tools/pin.py --check && node --test tests/*.test.mjs",
+    "test:browser": "python3 tests/browser.py"
+  },
+  "license": "GPL-3.0-only"
+}
