@@ -1,5 +1,5 @@
 // Local test-only probes. No capture or diagnostic port is present in the player.
-import {pin} from '../app/pin.mjs';
+import {pin} from '../app/pin.mjs?v=1.0.0';
 import {Sound} from '../app/sound.mjs';
 const base = '../'+pin.folder+'/';
 const {Engine, rooms} = await import(base+'dse.mjs');

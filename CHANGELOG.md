@@ -1,7 +1,8 @@
 # Changes
 
-## 0.1.0-dev.1 · 31 December 2026
+## 1.0.0 · 31 December 2026
 
+* Pinned the verified libdse 1.0.0 WebAssembly build, room responses and documentation.
 * Added local stereo playback with Spatial, Studio, Presets Off and a time-aligned comparison.
 * Set Auto preamp by default with a manual option, per-channel parametric EQ and a local preset preview.
 * Put Specification and Publications in the header and grouped finer adjustments under Controls.

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {pin} from './pin.mjs?v=8';
-import {inspect} from './metadata.mjs?v=8';
+import {pin} from './pin.mjs?v=1.0.0';
+import {inspect} from './metadata.mjs?v=1.0.0';
 
 const root = new URL('../', import.meta.url);
 

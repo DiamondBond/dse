@@ -1,10 +1,10 @@
 {
-  "player": "0.1.0-dev.1",
-  "version": "0.1.0-dev.1",
-  "folder": "vendor/libdse-0.1.0-dev.1",
+  "player": "1.0.0",
+  "version": "1.0.0",
+  "folder": "vendor/libdse-1.0.0",
   "suite": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
   "files": {
-    "dse.wasm": "43a54747dc28a61f270ad31c1ab7a52d2c2773fd02fa348f790a884a50640a5b",
+    "dse.wasm": "2fa69f3b6d3496d05502fbe1bcefd94cd09ab4d294c5fef6fd48b9a1a0618089",
     "dse.mjs": "32b17a33839d386009a421f47ead4f107aceeb34196a9a2b0a022bbbeea587ef",
     "spatial-48000.wav": "1fbebe519304652dc45b32410f0745605055ce90b058d4f58e976403474863bc",
     "spatial-room-48000.wav": "ff06ff96151480c2121cf73f2791ae835b6da6ea4917861d319fd83523e76fc1",
@@ -17,19 +17,19 @@
   },
   "worklet": "835d58b4bcf4178c186b2d51a0859dcea7639d4f0601d02e2317cc1c95955ee5",
   "source_files": {
-    "index.html": "f24c22d7d064275527a0c9b120f081b9da93ad96ca63113c24ef67a428451dbe",
+    "index.html": "58867a7caea2180eaf5d1a4551dc11846445292f1cc58c30c490c184b8e666b4",
     "app/dark.css": "3b6640763d2b66afe73b7b8feeb4196729dbb6c5327d5b838dc1433fbcdb7e50",
     "app/editor.mjs": "192d917b38fa5f600f229fbdef0bffc6c6d08581236883a7d8ef1e5bc38f2604",
-    "app/main.mjs": "551006558627e80f267bf2b158ebe684f4cfd8d685acfc83c5698097a71bb2bf",
+    "app/main.mjs": "d1751cf9ce8ac5d525ac293ab5df8915de18cab702d1f94a4ba52360d1b654e9",
     "app/metadata.mjs": "804ef0e4fc378732dcd6ef847bd9463559720b566ac0166d7ae6fb00de29ee52",
-    "app/pin.mjs": "c37627e9757c0cb3f28b1ef91aa9537946ad4402317482dd8df918dcb5b17a8e",
+    "app/pin.mjs": "145265b5aec113124bd8c233116bd9c70ab1af47b4f59b3fec8d463cd08823a2",
     "app/player.css": "e331aa105d7ea5fbe13de5ce3efc8faa31e28ad56e99ea05a42d61ce3403a60b",
-    "app/player.mjs": "20f9a382332416b72fb5176f434d452e147837e37343c90dbc6ea096533190e9",
+    "app/player.mjs": "39852a6a088cd119bdb130d531d89e2958a33f8197746e94f9f350a40c6ed604",
     "app/sound.mjs": "9536100d81bf122d219cc4c0afbfeb8640f0717dd86b4bb040328d02785d3af0",
     "app/worklet.js": "835d58b4bcf4178c186b2d51a0859dcea7639d4f0601d02e2317cc1c95955ee5",
     "assets/cover.svg": "a60b8bd9cd6a95057c9b4985dad53ae49fbec6ee95125fde5beb3973ee61e020",
     "assets/diamond.svg": "2dec4d0cdaba77bdfb065e106192b2c5470535ece381ebc08c0f169e755a3da5",
     "assets/mark.svg": "2dec4d0cdaba77bdfb065e106192b2c5470535ece381ebc08c0f169e755a3da5"
   },
-  "library_manifest": "c064803bfca1e9b82df1c059eee785ee2ab7b0d194915b53e3fa2682fd672628"
+  "library_manifest": "ebb138d8b3fac78e703b6c516eb8aa2291050d8b6b521d7a6a59c750347ef1a2"
 }
