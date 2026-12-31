@@ -130,8 +130,7 @@ function render() {
     $('title').title = title;
     lastTitle = title;
   }
-  const artist = track ? track.artist || track.format+' · Stereo' :
-    'Your music stays on this device';
+  const artist = track ? track.artist || track.format+' · Stereo' : '';
   setText('artist',artist);
   $('artist').title = artist;
   artwork.alt = currentArt ? 'Cover for '+title : '';
@@ -139,7 +138,6 @@ function render() {
   const short = track && mobile.matches && innerWidth < 440 ? 'Open another' : openLabel;
   const open = $('open').querySelector('span');
   if (open.textContent !== short) open.textContent = short;
-  document.body.classList.toggle('empty', !track);
   $('open').setAttribute('aria-label',openLabel);
   $('play').disabled = !track || phase === 'seeking' || !!player.media.error;
   icon('play',player.playing ? 'pause' : 'play',player.playing ? 'Pause' : 'Play');
