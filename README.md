@@ -42,9 +42,11 @@ For sensitive IEMs, choose **Manual** and set **−12 dB** before Play. Leave th
 
 ## Formats
 
-Start with stereo PCM WAV. FLAC, MP3 and AAC in supported containers depend on the browser decoder. Local WAV, FLAC, MP3 and AAC/M4A playback passed in Chromium 156 on Linux. The player requires WebAssembly SIMD, AudioWorklet and a 44.1 or 48 kHz context. Source and processing rates can differ.
+Start with stereo PCM WAV. FLAC, MP3 and AAC in supported containers depend on the browser decoder. Local WAV, FLAC, MP3 and AAC/M4A playback passed in Chromium 156 and Firefox 160 on Linux. The player requires WebAssembly SIMD, AudioWorklet and a 44.1 or 48 kHz context.
 
 DSE uses the browser’s default audio context at 44.1 or 48 kHz. At other device rates, it requests a supported context in the source file’s rate family first. The timeline reports the actual processing rate. The browser or operating system can still resample the audio before it reaches your headphones.
+
+The [browser verification page](https://diamondbond.github.io/dse/tests/verify.html) compares synthetic stereo input with the frozen Q2 Pod results at both rates. It checks DSE, EQ and the aligned bypass before master volume. File decoding, the system mixer and physical output are outside that comparison.
 
 ## Help
 

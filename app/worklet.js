@@ -25,6 +25,7 @@ class DseProcessor extends AudioWorkletProcessor {
     this.edge = this.seekEdge = this.fade;
     this.lastL = this.lastR = this.fromL = this.fromR = 0;
     this.resuming = false;
+    this.silence = 0;
     this.port.onmessage = ({data}) => {
       try { this.control(data); } catch { this.fail('DSE rejected the settings.'); }
     };
@@ -55,6 +56,7 @@ class DseProcessor extends AudioWorkletProcessor {
           this.started = this.running = false;
           this.resuming = false;
           this.seekEdge = data.seek ? 0 : this.fade;
+          this.silence = data.silence || 0;
         }
         break;
       case 'compare':
@@ -147,12 +149,19 @@ class DseProcessor extends AudioWorkletProcessor {
       if (!this.started) {
         let i = 0;
         while (i < n && l[i] === 0 && r[i] === 0) ++i;
-        if (i === n) return this.finishBlock(left, right);
-        if (this.resuming) {
-          this.beginEdge();
-          this.resuming = false;
+        if (i === n) {
+          // Advance the analysis clock for known silent PCM frames. Ignore
+          // extra browser preroll without moving the first audible sample.
+          if (this.silence < n) return this.finishBlock(left, right);
+          this.silence -= n;
+        } else {
+          this.silence = 0;
+          if (this.resuming) {
+            this.beginEdge();
+            this.resuming = false;
+          }
+          this.started = true;
         }
-        this.started = true;
       }
       for (let i = 0; i < n; ++i) {
         a[2*i] = l[i];

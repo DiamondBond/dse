@@ -157,16 +157,32 @@ function compressed(a) {
   return null;
 }
 
+// Count only complete, digital-zero frames visible in the bounded WAV
+// prefix. This distinguishes source silence from a decoder's idle quanta
+// without decoding a second copy of the track.
+function wavLead(a, start, size, bytes, zero) {
+  const end = Math.min(a.length, start + size);
+  let p = start;
+  while (p < end && a[p] === zero) ++p;
+  return Math.floor((p-start)/bytes);
+}
+
 export async function inspect(file) {
   const a = await read(file, 0, HEADER);
   let info;
   if (str(a,0,4) === 'RIFF' && str(a,8,4) === 'WAVE') {
+    let bytes = 0;
     for (let p=12; p+8 <= a.length;) {
       const size = le32(a,p+4);
       if (str(a,p,4) === 'fmt ' && size >= 16 && p+24 <= a.length) {
         const code = a[p+8] + a[p+9]*256;
         if (![1,3,65534].includes(code)) break;
         info = {format:'WAV', rate:le32(a,p+12), channels:a[p+10]+256*a[p+11]};
+        const bits = a[p+22]+256*a[p+23], align = a[p+20]+256*a[p+21];
+        if (info.channels === 2 && [8,16,24,32,64].includes(bits) && align === bits/4)
+          bytes = align;
+      } else if (str(a,p,4) === 'data' && bytes) {
+        info.silence = wavLead(a,p+8,size,bytes,bytes === 2 ? 128 : 0);
         break;
       }
       p += 8 + size + size%2;

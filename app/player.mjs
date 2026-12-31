@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {pin} from './pin.mjs?v=6';
-import {inspect} from './metadata.mjs';
+import {pin} from './pin.mjs?v=8';
+import {inspect} from './metadata.mjs?v=8';
 
 const root = new URL('../', import.meta.url);
 
@@ -141,7 +141,7 @@ export class LocalPlayer {
     const previous = this.track;
     const track = this.track = {
       url: URL.createObjectURL(file), name: file.name, format: info.format,
-      rate: info.rate, title: info.title, artist: info.artist,
+      rate: info.rate, title: info.title, artist: info.artist, silence: info.silence || 0,
     };
     this.media.src = track.url;
     this.media.load();
@@ -357,8 +357,9 @@ export class LocalPlayer {
       if (this.resetNext || this.media.ended) {
         if (this.media.ended) this.media.currentTime = 0;
         const {settings,enabled,match} = this.selection(this.rate);
-        this.post('reset', {packet:this.engine.packet(settings,this.rate), enabled, match,
-          seek:this.media.currentTime > 0});
+        const seek = this.media.currentTime > 0;
+        const silence = !seek && this.track.rate === this.rate ? this.track.silence : 0;
+        this.post('reset', {packet:this.engine.packet(settings,this.rate), enabled, match, seek, silence});
         this.resetNext = false;
       }
       await this.arm();

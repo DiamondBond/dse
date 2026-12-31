@@ -16,5 +16,5 @@ export const pin = {
     "spatial-notice.txt": "0f923267d04e339c495f49a24dc47c7c4e39f786880423e78d3648b2fede250f",
     "studio-notice.txt": "49dba2b524df942a3798e90be2b4050e21715308e1a3ad505fa0c88cc09c3678"
   },
-  "worklet": "cb1daf43b15509c8b7154a67dd4cd6917298f9ba090676e73f00140c3fbd5ead"
+  "worklet": "835d58b4bcf4178c186b2d51a0859dcea7639d4f0601d02e2317cc1c95955ee5"
 };

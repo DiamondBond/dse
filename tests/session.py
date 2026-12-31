@@ -107,6 +107,11 @@ def run(d, url, files):
     yes(default_cover)
     yes("document.querySelector('.brand img').naturalWidth > 0")
     yes(
+        "document.querySelector('footer nav a').href==='https://github.com/DiamondBond/libdse' && "
+        "document.querySelector('footer nav a').textContent==='GitHub' && "
+        "document.querySelector('.listening-note').innerText.includes('Your music stays on this device.')"
+    )
+    yes(
         "document.title==='DSE' && el('auto').getAttribute('aria-pressed')==='true' && "
         "!el('auto').disabled && el('manual').getAttribute('aria-pressed')==='false' && "
         "el('trim').disabled && el('trim-value').textContent==='0 dB'"
@@ -118,6 +123,7 @@ def run(d, url, files):
         for sel in ["#power", "#match", "#advanced summary"]:
             assert hover(sel) == ["rgba(0, 0, 0, 0)", "none"], sel
         click("#theme")
+    yes("el('hint-3').ariaHidden==='false' && el('hint-4').ariaHidden==='true'")
     print("Hover and defaults verified in light and dark modes.", flush=True)
     click("#advanced summary")
     yes("el('advanced').open && el('width').disabled")
@@ -195,6 +201,7 @@ def run(d, url, files):
             click("#power")
             click('[data-mode="4"]')
             yes("el('state').textContent==='DSE On · Studio' && el('pending').hidden")
+            yes("el('hint-4').ariaHidden==='false' && el('hint-3').ariaHidden==='true'")
             click('[data-mode="5"]')
             yes(
                 "el('state').textContent==='DSE On · Presets Off' && el('pending').hidden"
