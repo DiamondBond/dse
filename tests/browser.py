@@ -45,8 +45,8 @@ def probes(d, origin):
     d.get(origin + "tests/verify.html")
     result = until(lambda: d.execute_script("return window.probeResults"), 30)
     assert result["ok"], result
-    assert len(result["results"]) == 8
-    print("Eight worklet comparisons at 44.1 and 48 kHz passed.", flush=True)
+    assert len(result["results"]) == 20
+    print("20 worklet comparisons at 44.1 and 48 kHz passed.", flush=True)
     return result["results"]
 
 

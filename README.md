@@ -62,6 +62,10 @@ npm start
 
 Open [localhost](http://127.0.0.1:8080/). The app has no installed JavaScript dependencies. Use Python 3, Node.js 22 and matching Chromium and ChromeDriver binaries to run `npm test` and `npm run test:browser`. The full session check uses FFmpeg and `npm run test:session`. A single media element feeds the WebAssembly worklet and one master gain. The [library](https://github.com/DiamondBond/libdse) supplies the renderer and rooms.
 
+## Versions
+
+DSE 1.0.1 pins libdse 1.0.1. The [player manifest](docs/release.json) identifies the exact engine and room files. Player versions follow the [SemVer](https://semver.org/) convention for fixes, features and incompatible changes. The player and library can advance independently. For exact audio comparisons, match the [sound specification](https://diamondbond.github.io/libdse/spec/) and test suite.
+
 ## Support and contributions
 
 [Report a problem](https://github.com/DiamondBond/dse/issues) · [Private security reporting](SECURITY.md) · [Contribution guide](CONTRIBUTING.md) · [Changes](CHANGELOG.md)

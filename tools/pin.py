@@ -25,7 +25,7 @@ def update():
     )[1]
     folder = ROOT / "vendor" / ("libdse-" + version)
     folder.mkdir(parents=True, exist_ok=True)
-    suite = LIB / "conformance/host-1/manifest.json"
+    suite = LIB / "conformance/host-2/manifest.json"
     inputs = json.loads(suite.read_text())
     assets = LIB / "assets/rooms"
     files = [
@@ -38,7 +38,9 @@ def update():
     if (
         test["artifact_sha256"] != sha(files[0])
         or test["suite_sha256"] != sha(suite)
-        or len(test["cases"]) != len(inputs["cases"])
+        or test["implementation"] != f"libdse {version} Wasm SIMD"
+        or test["specification"] != inputs["specification"]
+        or [c["id"] for c in test["cases"]] != [c["id"] for c in inputs["cases"]]
         or any(c["result"] != "exact" for c in test["cases"])
     ):
         sys.exit("Run make check-wasm in libdse before pinning")

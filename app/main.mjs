@@ -1,7 +1,7 @@
-import {LocalPlayer} from './player.mjs?v=1.0.0';
+import {LocalPlayer} from './player.mjs?v=1.0.1';
 import {Sound, db, drawResponse, modes, rateLabel} from './sound.mjs?v=5';
 import {confirmCut, setupEditor} from './editor.mjs';
-import {pin} from './pin.mjs?v=1.0.0';
+import {pin} from './pin.mjs?v=1.0.1';
 
 const $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width: 820px)');

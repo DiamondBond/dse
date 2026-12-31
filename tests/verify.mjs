@@ -1,5 +1,5 @@
 // Local test-only probes. No capture or diagnostic port is present in the player.
-import {pin} from '../app/pin.mjs?v=1.0.0';
+import {pin} from '../app/pin.mjs?v=1.0.1';
 import {Sound} from '../app/sound.mjs';
 const base = '../'+pin.folder+'/';
 const {Engine, rooms} = await import(base+'dse.mjs');
@@ -104,7 +104,7 @@ async function verify(engine, test, off) {
 }
 
 async function run() {
-  const manifest = await (await fetch(suite+'cases.json')).json();
+  const manifest = await (await fetch(suite+'cases.json?v='+pin.suite)).json();
   const module = await WebAssembly.compile(await fetchBytes(base+'dse.wasm'));
   const engine = new Engine(module);
   engine.load(await Promise.all(rooms.map(name => fetchBytes(base+name))));

@@ -39,7 +39,7 @@ with out.open("wb") as file, gzip.GzipFile(
     for part in (
         "app",
         "assets",
-        "vendor",
+        pin["folder"],
         "reference",
         "tests",
         "tools",
@@ -58,7 +58,10 @@ with out.open("wb") as file, gzip.GzipFile(
             if not p.is_file() or "downloads" in p.parts or "__pycache__" in p.parts:
                 continue
             relative = p.relative_to(root).as_posix()
-            if relative in {"reference/spec/0.1.html", "reference/spec/dse-0.1.pdf"}:
+            if relative in {
+                "reference/spec/0.1.html", "reference/spec/dse-0.1.pdf",
+                "reference/spec/1.0.html", "reference/spec/dse-1.0.pdf",
+            }:
                 continue  # Compatibility URLs are only for the website.
             info = tar.gettarinfo(str(p), name + "/" + relative)
             info.uid = info.gid = info.mtime = 0
@@ -67,5 +70,8 @@ with out.open("wb") as file, gzip.GzipFile(
             with p.open("rb") as data:
                 tar.addfile(info, data)
 (root / "docs/SHA256SUMS").write_text(
-    hashlib.sha256(out.read_bytes()).hexdigest() + "  " + out.name + "\n"
+    "".join(
+        hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.name + "\n"
+        for p in sorted(out.parent.glob("dse-*.tar.gz"))
+    )
 )

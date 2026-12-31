@@ -1,10 +1,10 @@
 {
-  "player": "1.0.0",
-  "version": "1.0.0",
-  "folder": "vendor/libdse-1.0.0",
-  "suite": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
+  "player": "1.0.1",
+  "version": "1.0.1",
+  "folder": "vendor/libdse-1.0.1",
+  "suite": "5504c35adcafa5f67579477d340eb2a8370f1f1b5ddcad4ef18ec91d71129b85",
   "files": {
-    "dse.wasm": "2fa69f3b6d3496d05502fbe1bcefd94cd09ab4d294c5fef6fd48b9a1a0618089",
+    "dse.wasm": "eac981c8b7f6b6fc3303e0deac26224712e6f757101a25fb170f547e7e707113",
     "dse.mjs": "32b17a33839d386009a421f47ead4f107aceeb34196a9a2b0a022bbbeea587ef",
     "spatial-48000.wav": "1fbebe519304652dc45b32410f0745605055ce90b058d4f58e976403474863bc",
     "spatial-room-48000.wav": "ff06ff96151480c2121cf73f2791ae835b6da6ea4917861d319fd83523e76fc1",
@@ -17,19 +17,19 @@
   },
   "worklet": "835d58b4bcf4178c186b2d51a0859dcea7639d4f0601d02e2317cc1c95955ee5",
   "source_files": {
-    "index.html": "58867a7caea2180eaf5d1a4551dc11846445292f1cc58c30c490c184b8e666b4",
+    "index.html": "cf9ec42c9243a18465ca43ff53ed20897e716188bfcf0b6aea9d4019183c3d6b",
     "app/dark.css": "3b6640763d2b66afe73b7b8feeb4196729dbb6c5327d5b838dc1433fbcdb7e50",
     "app/editor.mjs": "192d917b38fa5f600f229fbdef0bffc6c6d08581236883a7d8ef1e5bc38f2604",
-    "app/main.mjs": "d1751cf9ce8ac5d525ac293ab5df8915de18cab702d1f94a4ba52360d1b654e9",
+    "app/main.mjs": "37e41aacb6506300c797ac4a09d3c27679ad68dfaf1f4efeab9ea0591f4b1348",
     "app/metadata.mjs": "804ef0e4fc378732dcd6ef847bd9463559720b566ac0166d7ae6fb00de29ee52",
-    "app/pin.mjs": "145265b5aec113124bd8c233116bd9c70ab1af47b4f59b3fec8d463cd08823a2",
+    "app/pin.mjs": "3403e06a6ad18d9be3647c2b894e367759cb4282f61277fb658a1b73cd83f72c",
     "app/player.css": "e331aa105d7ea5fbe13de5ce3efc8faa31e28ad56e99ea05a42d61ce3403a60b",
-    "app/player.mjs": "39852a6a088cd119bdb130d531d89e2958a33f8197746e94f9f350a40c6ed604",
+    "app/player.mjs": "fbd390af83307e03790b25321879036061e28c3c581a073dafda95deee051461",
     "app/sound.mjs": "9536100d81bf122d219cc4c0afbfeb8640f0717dd86b4bb040328d02785d3af0",
     "app/worklet.js": "835d58b4bcf4178c186b2d51a0859dcea7639d4f0601d02e2317cc1c95955ee5",
     "assets/cover.svg": "a60b8bd9cd6a95057c9b4985dad53ae49fbec6ee95125fde5beb3973ee61e020",
     "assets/diamond.svg": "2dec4d0cdaba77bdfb065e106192b2c5470535ece381ebc08c0f169e755a3da5",
     "assets/mark.svg": "2dec4d0cdaba77bdfb065e106192b2c5470535ece381ebc08c0f169e755a3da5"
   },
-  "library_manifest": "a15addbd33cb0e1665d182cbd481351b33f592f5f820a7857444031647eee3c6"
+  "library_manifest": "fa95be1ccfa2f652272123edb0d2c415b2a565f98bdb6f521d871d8f454a2554"
 }
