@@ -107,9 +107,9 @@ def run(d, url, files):
     yes(default_cover)
     yes("document.querySelector('.brand img').naturalWidth > 0")
     yes(
-        "document.querySelector('footer nav a').href==='https://github.com/DiamondBond/libdse' && "
-        "document.querySelector('footer nav a').textContent==='GitHub' && "
-        "document.querySelector('.listening-note').innerText.includes('Your music stays on this device.')"
+        "[...document.querySelectorAll('footer nav a')].map(a=>a.textContent).join(',')==='Sources,Notices' && "
+        "document.querySelector('.listening-note').innerText.includes('Your music stays on this device.') && "
+        "!document.querySelector('#lock') && document.body.innerText.split('Your music stays on this device.').length===2"
     )
     yes(
         "document.title==='DSE' && el('auto').getAttribute('aria-pressed')==='true' && "
