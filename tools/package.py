@@ -57,7 +57,10 @@ with out.open("wb") as file, gzip.GzipFile(
         for p in sorted(base.rglob("*") if base.is_dir() else [base]):
             if not p.is_file() or "downloads" in p.parts or "__pycache__" in p.parts:
                 continue
-            info = tar.gettarinfo(str(p), name + "/" + p.relative_to(root).as_posix())
+            relative = p.relative_to(root).as_posix()
+            if relative in {"reference/spec/0.1.html", "reference/spec/dse-0.1.pdf"}:
+                continue  # Compatibility URLs are only for the website.
+            info = tar.gettarinfo(str(p), name + "/" + relative)
             info.uid = info.gid = info.mtime = 0
             info.uname = info.gname = ""
             info.mode = 0o644
