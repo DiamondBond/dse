@@ -21,6 +21,10 @@ class DseProcessor extends AudioWorkletProcessor {
     this.remaining = -1;
     this.revision = 0;
     this.failed = false;
+    this.fade = Math.round(sampleRate * .005);
+    this.edge = this.seekEdge = this.fade;
+    this.lastL = this.lastR = this.fromL = this.fromR = 0;
+    this.resuming = false;
     this.port.onmessage = ({data}) => {
       try { this.control(data); } catch { this.fail('DSE rejected the settings.'); }
     };
@@ -49,6 +53,8 @@ class DseProcessor extends AudioWorkletProcessor {
         if (data.type === 'reset') {
           this.remaining = -1;
           this.started = this.running = false;
+          this.resuming = false;
+          this.seekEdge = data.seek ? 0 : this.fade;
         }
         break;
       case 'compare':
@@ -59,6 +65,11 @@ class DseProcessor extends AudioWorkletProcessor {
         this.remaining = -1;
         break;
       case 'pause':
+        if (this.running && this.started) {
+          this.beginEdge();
+          this.resuming = true;
+          this.started = false;
+        }
         this.running = false;
         break;
       case 'finish':
@@ -88,12 +99,31 @@ class DseProcessor extends AudioWorkletProcessor {
     return false;
   }
 
+  // Hold the DSP state and playhead on pause. Ease the last stereo sample
+  // to silence, and ease back in when the decoder actually supplies audio.
+  beginEdge() {
+    this.fromL = this.lastL;
+    this.fromR = this.lastR;
+    this.edge = 0;
+  }
+
+  finishBlock(left, right) {
+    for (let i = 0; i < left.length && this.edge < this.fade; ++i) {
+      const t = ++this.edge / this.fade, w = t*t*(3-2*t);
+      left[i] = this.fromL*(1-w) + left[i]*w;
+      right[i] = this.fromR*(1-w) + right[i]*w;
+    }
+    this.lastL = left[left.length-1];
+    this.lastR = right[right.length-1];
+    return true;
+  }
+
   process(inputs, outputs) {
     if (this.retired || this.failed) return false;
-    if (!this.running) return true;
     const input = inputs[0], output = outputs[0];
     if (output.length !== 2) return this.fail('Stereo output is required.');
     const left = output[0], right = output[1];
+    if (!this.running) return this.finishBlock(left, right);
     const block = left.length, ending = this.remaining >= 0;
     const n = ending && this.remaining < block ? this.remaining : block;
     if (n > 16384 || right.length !== block) return this.fail('Unsupported audio block size.');
@@ -103,12 +133,12 @@ class DseProcessor extends AudioWorkletProcessor {
     } else {
       // An inactive MediaElementAudioSourceNode may temporarily have no
       // channels or one silent channel before it starts producing stereo.
-      if (!input.length) return true;
+      if (!input.length) return this.finishBlock(left, right);
       if (input.length !== 2) {
         if (input.length === 1) {
           let i = 0;
           while (i < input[0].length && input[0][i] === 0) ++i;
-          if (i === input[0].length) return true;
+          if (i === input[0].length) return this.finishBlock(left, right);
         }
         return this.fail('Choose a stereo file. This audio layout is unsupported.');
       }
@@ -117,12 +147,24 @@ class DseProcessor extends AudioWorkletProcessor {
       if (!this.started) {
         let i = 0;
         while (i < n && l[i] === 0 && r[i] === 0) ++i;
-        if (i === n) return true;
+        if (i === n) return this.finishBlock(left, right);
+        if (this.resuming) {
+          this.beginEdge();
+          this.resuming = false;
+        }
         this.started = true;
       }
       for (let i = 0; i < n; ++i) {
         a[2*i] = l[i];
         a[2*i+1] = r[i];
+      }
+      // A seek may land mid-wave. Taper the new input so this edge passes
+      // through the room and the aligned bypass at the same time. Never
+      // fade the opening transient of a fresh song or replay.
+      for (let i = 0; i < n && this.seekEdge < this.fade; ++i) {
+        const t = ++this.seekEdge / this.fade, w = t*t*(3-2*t);
+        a[2*i] *= w;
+        a[2*i+1] *= w;
       }
     }
     if (n && (this.e.render(n) || this.e.mix(n))) return this.fail('DSE stopped processing.');
@@ -137,7 +179,7 @@ class DseProcessor extends AudioWorkletProcessor {
         this.reply('ended');
       }
     }
-    return true;
+    return this.finishBlock(left, right);
   }
 }
 registerProcessor('dse-stereo', DseProcessor);

@@ -15,21 +15,21 @@
     "spatial-notice.txt": "0f923267d04e339c495f49a24dc47c7c4e39f786880423e78d3648b2fede250f",
     "studio-notice.txt": "49dba2b524df942a3798e90be2b4050e21715308e1a3ad505fa0c88cc09c3678"
   },
-  "worklet": "f17c52586552314b958ff9aa3a010b5c57d24e3b781618ad76daf42d810d5c01",
+  "worklet": "cb1daf43b15509c8b7154a67dd4cd6917298f9ba090676e73f00140c3fbd5ead",
   "source_files": {
-    "index.html": "f149f28aaab8c8bc76dfed3b3829b63354011b05c63ea82fda063864affa8059",
+    "index.html": "1f8e2a4094275e7961530c206a666bbbf1ab13ca2dbb3e43432b1b8b966f248c",
     "app/dark.css": "3b6640763d2b66afe73b7b8feeb4196729dbb6c5327d5b838dc1433fbcdb7e50",
     "app/editor.mjs": "192d917b38fa5f600f229fbdef0bffc6c6d08581236883a7d8ef1e5bc38f2604",
-    "app/main.mjs": "fff4b866c9a577f5cf5a08e8f4ef97d26fad1ddc750e1e4a18a397e163dc4dfa",
+    "app/main.mjs": "9d600f77b57248824b8da51a9003130801af3f5e09694717e046eaf9026b4fad",
     "app/metadata.mjs": "21a7e3855bb5ca2b0b50417f7f80bb5c6378d4f0b4435a2dd3aea1a8b55cf74c",
-    "app/pin.mjs": "57f28165683a17c5fce39be9ea628ff6a735f929523c0e2328c6b9359fd3d262",
-    "app/player.css": "0b3b467226b758aef78df0a082a721923a471af39b53ccf930c9093d52924b1b",
-    "app/player.mjs": "b6b5812afe875728060c9821ddd412faa0b369f43ef63a1186a0a2ccae38774d",
+    "app/pin.mjs": "f724c3504cf5a0114b9ca12dfc2a42f2f3e9e6ffbe940fb47e9d7615bb24adb2",
+    "app/player.css": "718103562b1966831a31f7bad9d9d4b7313ab4c248a5943b886a803f91bef7cc",
+    "app/player.mjs": "6e891dcbe1352b9e4e9ea770cefd94f1b51fb550c0ef0ac8596f97ac78c3d927",
     "app/sound.mjs": "9536100d81bf122d219cc4c0afbfeb8640f0717dd86b4bb040328d02785d3af0",
-    "app/worklet.js": "f17c52586552314b958ff9aa3a010b5c57d24e3b781618ad76daf42d810d5c01",
-    "assets/cover.svg": "f21b158791108b96ae1f59424aafc41fc6cc8c3691b35d154e048e95751fcd5e",
+    "app/worklet.js": "cb1daf43b15509c8b7154a67dd4cd6917298f9ba090676e73f00140c3fbd5ead",
+    "assets/cover.svg": "a60b8bd9cd6a95057c9b4985dad53ae49fbec6ee95125fde5beb3973ee61e020",
     "assets/diamond.svg": "2dec4d0cdaba77bdfb065e106192b2c5470535ece381ebc08c0f169e755a3da5",
-    "assets/mark.svg": "e0a55591c43185e1c3ed1aa75d364f395ba85302783f587b71fa43695a708d5b"
+    "assets/mark.svg": "2dec4d0cdaba77bdfb065e106192b2c5470535ece381ebc08c0f169e755a3da5"
   },
   "library_manifest": "c064803bfca1e9b82df1c059eee785ee2ab7b0d194915b53e3fa2682fd672628"
 }

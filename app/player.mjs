@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {pin} from './pin.mjs';
+import {pin} from './pin.mjs?v=6';
 import {inspect} from './metadata.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -27,7 +27,7 @@ async function loadEngine() {
   const names = ['spatial-48000.wav','spatial-room-48000.wav','studio-48000.wav','studio-room-48000.wav'];
   const [api, module, files, worklet] = await Promise.all([
     binding, file('dse.wasm').then(bytes => WebAssembly.compile(bytes)),
-    Promise.all(names.map(file)), verified('app/worklet.js', pin.worklet),
+    Promise.all(names.map(file)), verified('app/worklet.js?v='+pin.worklet, pin.worklet),
   ]);
   const engine = new api.Engine(module);
   if (engine.version !== pin.version) throw new Error('Engine version mismatch.');
@@ -176,12 +176,14 @@ export class LocalPlayer {
     this.changed();
   }
 
-  stop() {
+  stop(immediate = false) {
     ++this.transport;
     this.cancelStart?.();
     this.resumeSeek = false;
     this.media.pause();
-    if (this.master) {
+    // Normal transport edges are tapered on the audio thread. Errors and
+    // disposal must silence the graph even if the worklet has stopped.
+    if (immediate && this.master) {
       const t = this.context.currentTime;
       this.master.gain.cancelScheduledValues(t);
       this.master.gain.setValueAtTime(0, t);
@@ -209,7 +211,7 @@ export class LocalPlayer {
   }
 
   fail(message, recovery = 'engine') {
-    this.stop();
+    this.stop(true);
     this.problem = message;
     this.recovery = recovery;
     this.phase = 'error';
@@ -355,7 +357,8 @@ export class LocalPlayer {
       if (this.resetNext || this.media.ended) {
         if (this.media.ended) this.media.currentTime = 0;
         const {settings,enabled,match} = this.selection(this.rate);
-        this.post('reset', {packet:this.engine.packet(settings,this.rate), enabled, match});
+        this.post('reset', {packet:this.engine.packet(settings,this.rate), enabled, match,
+          seek:this.media.currentTime > 0});
         this.resetNext = false;
       }
       await this.arm();
@@ -386,7 +389,7 @@ export class LocalPlayer {
   dispose() {
     ++this.openRequest;
     clearInterval(this.poll);
-    this.stop();
+    this.stop(true);
     this.retire();
     this.media.removeAttribute('src');
     this.media.load();
