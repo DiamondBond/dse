@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://diamondbond.github.io/dse/"><img src="assets/readme-banner.svg" width="100%" alt="DSE. Spatial playback with Auto preamp and headphone EQ controls."></a>
+  <a href="https://diamondbond.github.io/dse/"><img src="assets/readme-banner.svg" width="100%" alt="DSE"></a>
 </p>
 
 <p align="center">
