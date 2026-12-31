@@ -1,5 +1,12 @@
 # Changes
 
+## 1.0.2 · 1 January 2027
+
+* Kept the bypass level steady while Match level measures a new preset or EQ setting. The dB reading shows the trim for the path you hear.
+* Renamed the room-free preset to No room. Switching DSE off now shows only DSE Off and keeps the selected preset ready for the next comparison.
+* Kept keyboard focus on the DSE switch when the phone’s Controls sheet finishes closing.
+* Kept the libdse 1.0.1 renderer and room files unchanged.
+
 ## 1.0.1 · 31 December 2026
 
 * Updated the player to libdse 1.0.1. Smart Width stays steadier on sharp clicks and moving doubles. Spatial with Dynamics Auto adds less lift to already strong treble hits.

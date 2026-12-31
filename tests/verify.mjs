@@ -1,5 +1,5 @@
 // Local test-only probes. No capture or diagnostic port is present in the player.
-import {pin} from '../app/pin.mjs?v=1.0.1';
+import {pin} from '../app/pin.mjs?v=1.0.2';
 import {Sound} from '../app/sound.mjs';
 const base = '../'+pin.folder+'/';
 const {Engine, rooms} = await import(base+'dse.mjs');
@@ -18,7 +18,7 @@ async function unpack(key) {
   if (await sha(decoded)!==key) throw new Error('Bad input hash');
   return new Float32Array(decoded);
 }
-const rawProcessor = await (await fetch('../app/worklet.js')).text();
+const rawProcessor = await (await fetch('../app/worklet.js?v='+pin.worklet)).text();
 // Add two diagnostic outputs at the post-EQ and raw engine boundaries.
 // This wrapper observes the exact processor shipped by the app.
 const probe = `

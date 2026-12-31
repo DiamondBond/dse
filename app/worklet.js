@@ -1,4 +1,84 @@
 // SPDX-License-Identifier: GPL-3.0-only
+// Hold the last listening trims across edits. The Wasm mixer's own meter
+// resets to unity on every settings packet, exposing the full-level tap.
+// Leave the aligned crossfade and final peak check in Wasm.
+const roomLevel = .39810717; // Q2's nominal −8 dB for Spatial and Studio
+class MatchLevel {
+  constructor(latency) {
+    this.history = new Float64Array(latency);
+    this.ratio = new Float64Array(6);
+    this.reset(false, true);
+  }
+
+  remeasure() {
+    this.held = false;
+    this.cursor = this.samples = this.dryEnergy = this.wetEnergy = 0;
+    this.skip = sampleRate / 5;
+  }
+
+  reset(on, fresh) {
+    this.remeasure();
+    if (!fresh && on === this.on) return;
+    this.on = on;
+    this.mode = 0;
+    this.ratio.fill(roomLevel);
+    this.ratio[5] = .5012; // No room has 6 dB of headroom.
+    this.dry = on ? roomLevel : 1;
+    this.wet = 1;
+    this.ramp = fresh ? 0 : sampleRate / 50;
+    if (fresh) {
+      this.dryGain = this.dry;
+      this.wetGain = this.wet;
+    }
+  }
+
+  measure(input, wet) {
+    // Compare the same frames. The settling interval also fills the delay.
+    const dry = this.history[this.cursor];
+    this.history[this.cursor] = input;
+    if (++this.cursor === this.history.length) this.cursor = 0;
+    if (this.skip) { --this.skip; return; }
+    if (dry < 2e-8 && wet < 2e-8) return;
+    this.dryEnergy += dry;
+    this.wetEnergy += wet;
+    if (++this.samples < sampleRate) return;
+    if (!this.dryEnergy || !this.wetEnergy) {
+      this.samples = this.dryEnergy = this.wetEnergy = 0;
+      return;
+    }
+    // Share one bypass level across all three presets. Only attenuate.
+    const r = this.ratio;
+    r[this.mode] = Math.sqrt(this.wetEnergy / this.dryEnergy);
+    this.dry = Math.min(roomLevel, r[3], r[4], r[5]);
+    this.wet = this.dry / r[this.mode];
+    this.ramp = sampleRate / 20;
+    this.held = true;
+  }
+
+  apply(pcm, tap, n, mode) {
+    if (this.on && mode !== this.mode) {
+      // Recall the last estimate during the room dip, then measure afresh.
+      this.remeasure();
+      this.mode = mode;
+      this.wet = this.dry / this.ratio[mode];
+      this.ramp = sampleRate / 50;
+    }
+    for (let j = 0; j < 2*n; j += 2) {
+      if (this.on && !this.held)
+        this.measure(tap[j]*tap[j] + tap[j+1]*tap[j+1], pcm[j]*pcm[j] + pcm[j+1]*pcm[j+1]);
+      if (this.ramp) {
+        this.dryGain += (this.dry - this.dryGain) / this.ramp;
+        this.wetGain += (this.wet - this.wetGain) / this.ramp;
+        --this.ramp;
+      }
+      tap[j] *= this.dryGain;
+      tap[j+1] *= this.dryGain;
+      pcm[j] *= this.wetGain;
+      pcm[j+1] *= this.wetGain;
+    }
+  }
+}
+
 // A single stereo stream. Its arenas, FFTs and PEQ coefficients were prepared
 // by a separate instance of this same module on the control thread.
 class DseProcessor extends AudioWorkletProcessor {
@@ -14,6 +94,7 @@ class DseProcessor extends AudioWorkletProcessor {
         e.status(2) !== (sampleRate === 44100 ? 1427 : 1428)) throw new Error('Invalid DSE stream');
     this.pcm = new Float32Array(heap, e.audio(), 32768);
     this.tap = new Float32Array(heap, e.tap(), 32768);
+    this.level = new MatchLevel(e.status(2));
     this.packet = new Uint8Array(heap, e.packet(), e.packetSize());
     this.running = false;
     this.retired = false;
@@ -37,7 +118,8 @@ class DseProcessor extends AudioWorkletProcessor {
     this.port.postMessage({
       type, revision: this.revision, frame: e.status(0), mode: e.status(1),
       latency: e.status(2), moving: !!(e.status(4) || e.status(5)), preamp: e.status(6),
-      held: !!e.status(7), wet: e.status(8), dry: e.status(9), effective: e.status(10),
+      held: this.level.held && !this.level.ramp, wet: this.level.wet, dry: this.level.dry,
+      effective: e.status(10),
     });
   }
 
@@ -49,7 +131,8 @@ class DseProcessor extends AudioWorkletProcessor {
       case 'reset':
         if (data.packet.byteLength !== this.packet.length) throw new Error();
         this.packet.set(data.packet);
-        this.e.compare(+data.enabled, +data.match);
+        this.e.compare(+data.enabled, 0);
+        this.level.reset(!!data.match, data.type === 'reset');
         if (this.e.apply(+(data.type === 'reset'))) throw new Error();
         if (data.type === 'reset') {
           this.remaining = -1;
@@ -60,7 +143,8 @@ class DseProcessor extends AudioWorkletProcessor {
         }
         break;
       case 'compare':
-        this.e.compare(+data.enabled, +data.match);
+        this.e.compare(+data.enabled, 0);
+        if (!!data.match !== this.level.on) this.level.reset(!!data.match, false);
         break;
       case 'start':
         this.running = true;
@@ -176,7 +260,9 @@ class DseProcessor extends AudioWorkletProcessor {
         a[2*i+1] *= w;
       }
     }
-    if (n && (this.e.render(n) || this.e.mix(n))) return this.fail('DSE stopped processing.');
+    if (n && this.e.render(n)) return this.fail('DSE stopped processing.');
+    if (this.level.on || this.level.ramp) this.level.apply(a, this.tap, n, this.e.status(1));
+    if (n && this.e.mix(n)) return this.fail('DSE stopped processing.');
     for (let i = 0; i < n; ++i) {
       left[i] = a[2*i];
       right[i] = a[2*i+1];

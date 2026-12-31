@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-export const modes = {3:'Spatial', 4:'Studio', 5:'Presets Off'};
+export const modes = {3:'Spatial', 4:'Studio', 5:'No room'};
 
 export function db(x) {
   if (!Number.isFinite(x)) return '—';

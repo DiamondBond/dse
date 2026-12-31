@@ -10,9 +10,9 @@
   <title>DSE</title>
   <link rel="canonical" href="https://diamondbond.github.io/dse/">
   <link rel="icon" href="assets/diamond.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="app/player.css?v=7">
+  <link rel="stylesheet" href="app/player.css?v=8">
   <link rel="stylesheet" id="dark-palette" href="app/dark.css" media="(prefers-color-scheme: dark)">
-  <script type="module" src="app/main.mjs?v=1.0.1"></script>
+  <script type="module" src="app/main.mjs?v=1.0.2"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -88,13 +88,13 @@
         <div class="segments presets" role="group" aria-label="Presets">
           <button data-mode="3" aria-pressed="true" aria-describedby="hint-3">Spatial</button>
           <button data-mode="4" aria-pressed="false" aria-describedby="hint-4">Studio</button>
-          <button data-mode="5" aria-pressed="false" aria-label="Presets Off" aria-describedby="hint-5">Off</button>
+          <button data-mode="5" aria-pressed="false" aria-describedby="hint-5">No room</button>
         </div>
         <div class="hint" id="description">
           <p id="hint-3">Adds depth and eases back on reflections when the recording already has a long decay.</p>
           <p id="hint-4" aria-hidden="true">Favours early reflections and stays closer to the recording’s tonal balance.</p>
           <p id="hint-5" aria-hidden="true">DSE stays on without speaker filters or reflections.</p>
-          <p id="hint-bypass" aria-hidden="true">DSE is bypassed. Preamp and EQ stay in place.</p>
+          <p id="hint-bypass" aria-hidden="true">Your preamp and EQ still apply. Turn DSE on to hear the selected preset.</p>
         </div>
         <p id="pending" role="status" hidden></p>
       </div>
@@ -187,8 +187,8 @@
     <div class="modal-top row"><h2 id="help-label">Listening with DSE</h2><button class="icon close" aria-label="Close help"><svg><use href="#close-icon"/></svg></button></div>
     <div class="body prose">
       <h3>Open, play and compare</h3>
-      <p>Open a local stereo song. Press Play to start with Spatial. Try Studio for a more focused presentation. Presets Off keeps DSE processing without a room. Switch DSE off to hear the same passage with just your preamp and EQ.</p>
-      <p>Match level compares one second of non-silent audio on both paths and turns down the louder one. It measures again after a new song, seek, preset or correction.</p>
+      <p>Open a stereo song and press Play. Use the DSE switch to compare the selected preset with your preamp and EQ alone. Spatial gives a wider sound and Studio keeps it more focused. No room keeps DSE on without the room effect.</p>
+      <p>Turn on Match level and wait for the dB reading before comparing. The player measures the same second of audio with and without DSE. It keeps the volume correction while it measures a new preset or EQ setting.</p>
       <h3>Browser playback</h3>
       <p>The timeline shows the file’s sample rate and the rate DSE uses. Your browser converts the audio if they differ. Your system may also mix or resample the output. The reference implementation in <a href="https://diamondbond.github.io/q2-pod/#dsp" target="_blank" rel="noopener">Q2 Pod</a> runs directly on the Shanling Q2 and skips the browser’s audio path.</p>
       <h3>Headphone correction</h3>

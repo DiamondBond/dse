@@ -1,6 +1,6 @@
 // Real-time graph continuity probe. A second context runs at the other base
 // rate. The probe checks callback order and output, never device buffers.
-import {pin} from '../app/pin.mjs?v=1.0.1';
+import {pin} from '../app/pin.mjs?v=1.0.2';
 const base = '../'+pin.folder+'/';
 const {Engine, defaults, rooms} = await import(base+'dse.mjs');
 const seconds = +new URLSearchParams(location.search).get('seconds') || 3600;
@@ -117,7 +117,7 @@ document.getElementById('run').onclick=async()=>{
     const bytes=await (await fetch(base+'dse.wasm')).arrayBuffer();
     const module=await WebAssembly.compile(bytes);
     const assets=await Promise.all(rooms.map(async n=>(await fetch(base+n)).arrayBuffer()));
-    const text=await (await fetch('../app/worklet.js')).text();
+    const text=await (await fetch('../app/worklet.js?v='+pin.worklet)).text();
     const results=await Promise.all(contexts.map(c=>start(c,module,assets,text)));
     window.stress={ok:true,seconds,browser:navigator.userAgent,engine:pin.files['dse.wasm'],
                    worklet:pin.worklet,results};

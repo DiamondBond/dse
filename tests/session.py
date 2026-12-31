@@ -3,7 +3,7 @@
 
 from browser import server, until, Driver, ROOT, probes
 from pathlib import Path
-import contextlib, argparse, tempfile, subprocess, wave, random, time
+import contextlib, argparse, tempfile, subprocess, wave, random, time, math
 from array import array
 
 
@@ -14,6 +14,13 @@ def signals(root):
         with wave.open(str(root / f"{ch}.wav"), "wb") as f:
             f.setparams((ch, 2, 44100, 0, "NONE", ""))
             f.writeframes(samples.tobytes() * 6)
+    # A left-only tone reaches the right ear in Spatial and vanishes there in bypass.
+    tone = array("h")
+    for i in range(44100):
+        tone.extend((round(6500 * math.sin(2 * math.pi * 1013 * i / 44100)), 0))
+    with wave.open(str(root / "left.wav"), "wb") as f:
+        f.setparams((2, 2, 44100, 0, "NONE", ""))
+        f.writeframes(tone.tobytes() * 12)
     (root / "invalid.wav").write_text("Not audio")
     for ext in ("flac", "mp3", "m4a"):
         # The MP3 has embedded artwork. Switching to the M4A must restore
@@ -136,6 +143,18 @@ def run(d, url, files):
             yes("el('sheet').open && el('sheet').scrollWidth<=el('sheet').clientWidth")
             click("#sheet .close")
             yes("document.activeElement===el('sound')")
+            # The close event arrives after the browser restores focus. Moving
+            # straight to DSE must leave Space on its switch.
+            click("#sound")
+            js("""
+                window.afterClose = '';
+                el('sheet').addEventListener('close', () => {
+                  window.afterClose = document.activeElement.id;
+                }, {once:true});
+                el('sheet').close();
+                el('power').focus();
+            """)
+            yes("window.afterClose==='power'")
     size(1420, 970)
     click("#import")
     setval("#text", "Filter: ON PK Fc 1000 Hz Gain 6 dB Q 1")
@@ -178,6 +197,52 @@ def run(d, url, files):
         "Network.emulateNetworkConditions",
         dict(offline=True, latency=0, downloadThroughput=-1, uploadThroughput=-1),
     )
+    # Observe the master in this test only, leaving its normal connection intact.
+    js("""
+        const gain = AudioContext.prototype.createGain;
+        AudioContext.prototype.createGain = function() {
+          AudioContext.prototype.createGain = gain;
+          const master = gain.call(this), split = this.createChannelSplitter(2);
+          master.connect(split);
+          const meters = [0,1].map(ch => {
+            const a = this.createAnalyser();
+            a.fftSize = 4096;
+            split.connect(a,ch);
+            return a;
+          });
+          window.levels = () => meters.map(a => {
+            const data = new Float32Array(a.fftSize);
+            a.getFloatTimeDomainData(data);
+            return Math.sqrt(data.reduce((sum,x)=>sum+x*x,0)/data.length);
+          });
+          return master;
+        };
+    """)
+    load("left.wav")
+    yes("el('issue').hidden && !el('play').disabled && el('seek').max>10")
+    click("#match")
+    click("#play")
+    yes("el('matching').textContent.startsWith('DSE ') && levels()[1]>.001")
+    yes("el('seek').valueAsNumber>1.6")
+    spatial = math.hypot(*js("return levels()"))
+    click("#power")
+    yes("el('state').textContent==='DSE Off' && el('power').ariaChecked==='false' && "
+        "el('hint-bypass').ariaHidden==='false' && el('matching').textContent.startsWith('Bypass ')")
+    yes("levels()[1]===0 && levels()[0]>.001")
+    for mode in [5, 3]:
+        click(f'[data-mode="{mode}"]')
+        start = js("return el('seek').valueAsNumber")
+        yes(f"el('seek').valueAsNumber>{start + .25}")
+        yes("el('state').textContent==='DSE Off' && el('matching').textContent==='Measuring…'")
+        left, right = js("return levels()")
+        assert right == 0 and abs(20 * math.log10(left / spatial)) < .2, (left, right, spatial)
+    yes("el('matching').textContent.startsWith('Bypass ')")
+    click("#power")
+    yes("el('state').textContent==='DSE On · Spatial' && el('power').ariaChecked==='true' && "
+        "levels()[1]>.001 && el('matching').textContent.startsWith('DSE ')")
+    click("#play")
+    click("#reset")
+    print("Spatial power and matched bypass verified at the master output.", flush=True)
     for ext in ["wav", "flac", "mp3", "m4a"]:
         load("2." + ext)
         yes(
@@ -204,7 +269,7 @@ def run(d, url, files):
             yes("el('hint-4').ariaHidden==='false' && el('hint-3').ariaHidden==='true'")
             click('[data-mode="5"]')
             yes(
-                "el('state').textContent==='DSE On · Presets Off' && el('pending').hidden"
+                "el('state').textContent==='DSE On · No room' && el('pending').hidden"
             )
             click("#reset")
             click("#match")

@@ -31,12 +31,14 @@
 | Control | What it does |
 |---|---|
 | DSE | Compares the processed signal with the time-aligned post-EQ signal. |
-| Spatial, Studio, Off | Select a wider room, a more focused room or keep DSE without either room. |
-| Match level | Measures the same non-silent second on both paths and lowers the louder one. |
+| Spatial, Studio, No room | Select a wider room, a more focused room or DSE without room effects. No room corresponds to Presets Off on the Q2. |
+| Match level | Wait for the dB reading, then use the DSE switch. The reading shows the cut on the path you hear. |
 | Advanced DSE | Adjust width, dynamics and spectral contrast. |
 | Preamp | Auto starts at 0 dB with flat EQ and adjusts for boosts. Choose Manual for a fixed cut from −60 to 0 dB. |
 | Parametric EQ | Review compatible Equalizer APO or AutoEq text, or edit up to 30 bands. |
 | Reset DSE | Restore the Spatial defaults while keeping your correction and preamp. |
+
+Match level starts bypass at −8 dB and measures one second of non-silent audio after EQ, with and without DSE. It matches the average signal level by attenuation alone. Each preset shares the same bypass level. The player keeps the previous cut during a new measurement and eases in the result. A seek or new song starts a fresh measurement. Loudness can still vary across passages.
 
 For sensitive IEMs, choose **Manual** and set **−12 dB** before Play. Leave the bands off or import a correction, review the curve and keep the current cut. Toggle EQ bands to compare the correction separately.
 
@@ -64,7 +66,7 @@ Open [localhost](http://127.0.0.1:8080/). The app has no installed JavaScript de
 
 ## Versions
 
-DSE 1.0.1 pins libdse 1.0.1. The [player manifest](docs/release.json) identifies the exact engine and room files. Player versions follow the [SemVer](https://semver.org/) convention for fixes, features and incompatible changes. The player and library can advance independently. For exact audio comparisons, match the [sound specification](https://diamondbond.github.io/libdse/spec/) and test suite.
+DSE player 1.0.2 pins libdse 1.0.1. The [player manifest](docs/release.json) identifies the exact engine and room files. Player versions follow the [SemVer](https://semver.org/) convention for fixes, features and incompatible changes. The player and library can advance independently. For exact audio comparisons, match the [sound specification](https://diamondbond.github.io/libdse/spec/) and test suite.
 
 ## Support and contributions
 

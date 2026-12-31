@@ -1,7 +1,7 @@
-import {LocalPlayer} from './player.mjs?v=1.0.1';
-import {Sound, db, drawResponse, modes, rateLabel} from './sound.mjs?v=5';
+import {LocalPlayer} from './player.mjs?v=1.0.2';
+import {Sound, db, drawResponse, modes, rateLabel} from './sound.mjs?v=6';
 import {confirmCut, setupEditor} from './editor.mjs';
-import {pin} from './pin.mjs?v=1.0.1';
+import {pin} from './pin.mjs?v=1.0.2';
 
 const $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width: 820px)');
@@ -152,18 +152,18 @@ function render() {
   const moving = active && !player.resetNext &&
     (active.moving || active.mode !== sound.mode || active.revision < player.lastChange);
   const audible = moving && modes[active.mode] ? modes[active.mode] : modes[sound.mode];
-  setText('state',`DSE ${sound.enabled ? 'On' : 'Off'} · ${audible}`);
+  setText('state',sound.enabled ? 'DSE On · '+audible : 'DSE Off');
   let pending = '';
-  if (phase === 'preparing') pending = 'Preparing '+modes[sound.mode]+'…';
+  if (phase === 'preparing') pending = sound.enabled ? 'Preparing '+modes[sound.mode]+'…' : 'Preparing audio…';
   else if (phase === 'ending') pending = 'Finishing…';
-  else if (moving) pending = active.mode !== sound.mode ?
+  else if (moving && sound.enabled) pending = active.mode !== sound.mode ?
     `${modes[sound.mode]} pending` : 'Applying sound settings…';
   setText('pending',pending);
   $('pending').hidden = !pending;
   let match = '';
   if (sound.match) {
-    match = !active?.held || player.resetNext ? (player.playing ? 'Measuring…' : 'On playback') :
-      (active.wet < 1 ? 'DSE ' : 'Bypass ')+ db(20*Math.log10(Math.min(active.wet,active.dry)));
+    if (!active?.held || player.resetNext) match = player.playing ? 'Measuring…' : 'On playback';
+    else match = sound.enabled ? 'DSE '+db(20*Math.log10(active.wet)) : 'Bypass '+db(20*Math.log10(active.dry));
   }
   setText('matching',match);
   $('issue').hidden = !(problem || engineError);
@@ -198,7 +198,9 @@ scheme.onchange = () => { if (!appearance) appearanceTo(scheme.matches ? 'dark' 
 appearanceTo(scheme.matches ? 'dark' : 'light');
 mobile.onchange = layout;
 $('sound').onclick = () => $('sheet').showModal();
-$('sheet').onclose = () => { if (mobile.matches) $('sound').focus(); };
+$('sheet').onclose = () => {
+  if (mobile.matches && document.activeElement === document.body) $('sound').focus();
+};
 $('help').onclick = () => $('about').showModal();
 setText('version',`DSE ${pin.player} · libdse ${pin.version}`);
 for (const b of document.querySelectorAll('.close')) b.onclick = () => b.closest('dialog').close();

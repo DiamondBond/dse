@@ -139,6 +139,9 @@ input[type=range]::-moz-range-track {height: 5px; background: transparent}
 .segments {gap: 3px; border-radius: 11px; padding: 4px; background: var(--fill)}
 .segments button {flex: 1; min-height: 37px; padding: 0 8px; border-radius: 8px}
 .presets {margin-top: 6px}
+.compare:has(#power[aria-checked=false]) .presets button[aria-pressed=true] {
+  color: var(--ink); background: var(--surface); border: 1px solid var(--track);
+}
 .hint {line-height: 1.45; margin-top: 7px}
 #pending {color: var(--accent); font-size: .84375rem; margin-top: 6px}
 /* Size to the longest hint so switching rooms never moves the controls. */

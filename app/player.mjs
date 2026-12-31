@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {pin} from './pin.mjs?v=1.0.1';
-import {inspect} from './metadata.mjs?v=1.0.1';
+import {pin} from './pin.mjs?v=1.0.2';
+import {inspect} from './metadata.mjs?v=1.0.2';
 
 const root = new URL('../', import.meta.url);
 
@@ -235,8 +235,8 @@ export class LocalPlayer {
 
   async attach() {
     const {engine,worklet} = this.bundle;
-    const {settings,enabled,match} = this.selection(this.rate);
-    engine.init(settings, this.rate, enabled, match);
+    const {settings,enabled} = this.selection(this.rate);
+    engine.init(settings, this.rate, enabled);
     const snapshot = engine.snapshot();
     if (!this.registered) {
       const url = URL.createObjectURL(new Blob([worklet], {type:'text/javascript'}));
