@@ -8,4 +8,6 @@ Run `npm start` and open the local URL in a browser with AudioWorklet and WebAss
 
 For a coordinated engine update, place a tested checkout of [libdse](https://github.com/DiamondBond/libdse) at `../libdse`. Run `make check-wasm` there. Run `python3 tools/pin.py` here and review the exact hash changes. Update test inputs with `python3 tools/vectors.py` only for a reviewed suite change. Copy the documentation with `python3 tools/reference.py` and build the player source archive with `python3 tools/package.py`. Retain earlier pin history in Git.
 
+For a GitHub Release, run `python3 tools/package.py --release`. It stages the current player archive, `release.json` and `SHA256SUMS` in `build/release/dse-<version>/`. Run `sha256sum -c SHA256SUMS` in that directory and again on the downloaded assets. Use the player version for the tag. The manifest records the player and engine versions separately.
+
 Report playback problems through [Issues](https://github.com/DiamondBond/dse/issues) and security problems through [private reporting](SECURITY.md).

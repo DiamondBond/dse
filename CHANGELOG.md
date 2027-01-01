@@ -1,5 +1,11 @@
 # Changes
 
+## 1.0.3 · 1 January 2027
+
+* Updated the player to [libdse 1.0.2](https://github.com/DiamondBond/libdse/releases/tag/v1.0.2), matching the DSE renderer in Q2 Pod 2.1.8. Studio has retuned early reflections. Smart Width and Dynamics follow overlapping notes more steadily, with less boost on sharp upper-midrange and treble attacks.
+* Show the engine version beside DSE. Help lists the engine and player versions separately.
+* Added browser comparisons for sustained notes and upper-midrange attacks at 44.1 and 48 kHz. Updated the study, specification and offline data.
+
 ## 1.0.2 · 1 January 2027
 
 * Kept the bypass level steady while Match level measures a new preset or EQ setting. The dB reading shows the trim for the path you hear.

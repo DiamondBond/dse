@@ -45,8 +45,12 @@ def probes(d, origin):
     d.get(origin + "tests/verify.html")
     result = until(lambda: d.execute_script("return window.probeResults"), 30)
     assert result["ok"], result
-    assert len(result["results"]) == 20
-    print("20 worklet comparisons at 44.1 and 48 kHz passed.", flush=True)
+    cases = json.loads((ROOT / "tests/vectors/cases.json").read_bytes())
+    assert len(cases) == 22 and len({case["id"] for case in cases}) == 22
+    assert [(r["id"], r["off"]) for r in result["results"]] == [
+        (case["id"], off) for case in cases for off in (False, True)
+    ]
+    print(f"{2 * len(cases)} worklet comparisons at 44.1 and 48 kHz passed.", flush=True)
     return result["results"]
 
 

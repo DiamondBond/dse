@@ -1,35 +1,35 @@
 {
-  "player": "1.0.2",
-  "version": "1.0.1",
-  "folder": "vendor/libdse-1.0.1",
-  "suite": "5504c35adcafa5f67579477d340eb2a8370f1f1b5ddcad4ef18ec91d71129b85",
+  "player": "1.0.3",
+  "version": "1.0.2",
+  "folder": "vendor/libdse-1.0.2",
+  "suite": "2101f2b87b52e1f95d33219118167fe31b5b93c1a1bef01686b040d9583d20b6",
   "files": {
-    "dse.wasm": "eac981c8b7f6b6fc3303e0deac26224712e6f757101a25fb170f547e7e707113",
+    "dse.wasm": "139ed4b813dbd8d3d77c29c46432e041be64cd9c3d25f41963aa48eb16551046",
     "dse.mjs": "32b17a33839d386009a421f47ead4f107aceeb34196a9a2b0a022bbbeea587ef",
     "spatial-48000.wav": "1fbebe519304652dc45b32410f0745605055ce90b058d4f58e976403474863bc",
     "spatial-room-48000.wav": "ff06ff96151480c2121cf73f2791ae835b6da6ea4917861d319fd83523e76fc1",
     "studio-48000.wav": "7c7d16ac69ed9071b945c5baa8b735b61f35b9db3ad31009c9fe27b9aabad5dc",
-    "studio-room-48000.wav": "44de768ad23db1fd34a9f89e0b8b7bd85f6cfe5e1d6efa6b89d96e371f37d360",
+    "studio-room-48000.wav": "7ef7d02bcfe748176e6d5701138f106e226369edaa6e17b40c64626d16cd82d5",
     "crossfeed-notice.txt": "721e5a1d2ee2694fab7447be11f0b16c113102babf733c98aea789f9b2d7e9f9",
     "dse-notice.txt": "4808ccd14d84dd34fb32f409ae15a5d1394a39c745bb71e738c34af3f6461616",
     "spatial-notice.txt": "0f923267d04e339c495f49a24dc47c7c4e39f786880423e78d3648b2fede250f",
-    "studio-notice.txt": "49dba2b524df942a3798e90be2b4050e21715308e1a3ad505fa0c88cc09c3678"
+    "studio-notice.txt": "5af00f96252523205205b85a955917b1235a54dc1b92d9d15f8a8482e7981adf"
   },
   "worklet": "d1b0c4a1b7efbb1af8728c1c608d74e5b82662da935f301868f6dbce1e84e152",
   "source_files": {
-    "index.html": "b36c93b6b0c8054d9089562e03e280dd5a38dda57356d4c0782e3714b8758798",
+    "index.html": "f951b0510eb23937b6a5a4f315d54c27c49a49649e7533c2e0adeffc17b337b6",
     "app/dark.css": "3b6640763d2b66afe73b7b8feeb4196729dbb6c5327d5b838dc1433fbcdb7e50",
     "app/editor.mjs": "192d917b38fa5f600f229fbdef0bffc6c6d08581236883a7d8ef1e5bc38f2604",
-    "app/main.mjs": "8bc9cec773bf086b146ecc45a83e3904727782ef8be1fac58deb0544129840bc",
+    "app/main.mjs": "58088788a765ddbf3d019baf6bb920fab926ef7fd10572ee9b579558465e4d06",
     "app/metadata.mjs": "804ef0e4fc378732dcd6ef847bd9463559720b566ac0166d7ae6fb00de29ee52",
-    "app/pin.mjs": "9ce55028bc9f408b85947b3fc332875b438ef77cd6849953bdd0e0e999cbb45b",
-    "app/player.css": "386a8bd1024aecdeb25491bc34a3d8fc9290030674eb75da4948bc0c9e8a61a7",
-    "app/player.mjs": "29a1b31bc810dcc0d61a2721a2e0b7f5a9f33fef9c0afea2679a0c28268dbe99",
+    "app/pin.mjs": "22315c59a483285ec9ca5b4e381ec548524c92feee78dba0d0cc127d26880292",
+    "app/player.css": "da510496ea9916560fa2377aafbc61e18b8e6595f7bdb94172dd225d11228307",
+    "app/player.mjs": "db309306990d06d72d3262adc04467010d1ff1ab4cee7dad68aa44965ce3e063",
     "app/sound.mjs": "6ea9b6a8218aafd78ed4795f67a43d2edf010ded3f93e9eee34ab8f925b425a1",
     "app/worklet.js": "d1b0c4a1b7efbb1af8728c1c608d74e5b82662da935f301868f6dbce1e84e152",
     "assets/cover.svg": "a60b8bd9cd6a95057c9b4985dad53ae49fbec6ee95125fde5beb3973ee61e020",
     "assets/diamond.svg": "2dec4d0cdaba77bdfb065e106192b2c5470535ece381ebc08c0f169e755a3da5",
-    "assets/mark.svg": "2dec4d0cdaba77bdfb065e106192b2c5470535ece381ebc08c0f169e755a3da5"
+    "assets/mark.svg": "85be28ea03c856efdd47c0790402e9dd81fb9f5e7bfe60ed31c366065757e1cd"
   },
-  "library_manifest": "fff82cf15e2245dd21afcf0a562747e7ce2be838413bbfd8efb99ab9a153644d"
+  "library_manifest": "4071baad4156e210f0b24e4f43a56b81fa5476fb95f4b5606477d49a3b783f59"
 }

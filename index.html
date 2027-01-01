@@ -6,13 +6,13 @@
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; media-src blob:; img-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Hear DSE with your own music. Compare Spatial and Studio, apply headphone EQ and set your preamp. Audio stays on your device.">
+  <meta name="description" content="Hear DSE 1.0.2 with your own music. Compare Spatial and Studio, apply headphone EQ and set your preamp. Audio stays on your device.">
   <title>DSE</title>
   <link rel="canonical" href="https://diamondbond.github.io/dse/">
   <link rel="icon" href="assets/mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="app/player.css?v=8">
+  <link rel="stylesheet" href="app/player.css?v=9">
   <link rel="stylesheet" id="dark-palette" href="app/dark.css" media="(prefers-color-scheme: dark)">
-  <script type="module" src="app/main.mjs?v=1.0.2"></script>
+  <script type="module" src="app/main.mjs?v=1.0.3"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +36,7 @@
   </svg>
 
   <header class="top">
-    <div class="brand"><img src="assets/diamond.svg?v=3" width="32" height="32" alt=""><h1 aria-label="DSE">DSE</h1></div>
+    <div class="brand"><img src="assets/diamond.svg?v=3" width="32" height="32" alt=""><h1>DSE <small id="engine-version"></small></h1></div>
     <nav aria-label="Reference" class="reference">
       <a href="reference/spec/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#book"/></svg>Specification</a>
       <a href="reference/publications/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#papers"/></svg>Publications</a>

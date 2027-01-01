@@ -3,7 +3,7 @@
 
 from browser import server, until, Driver, ROOT, probes
 from pathlib import Path
-import contextlib, argparse, tempfile, subprocess, wave, random, time, math
+import contextlib, argparse, json, tempfile, subprocess, wave, random, time, math
 from array import array
 
 
@@ -112,6 +112,13 @@ def run(d, url, files):
         "new URL(el('cover').currentSrc).pathname.endsWith('/assets/cover.svg')"
     )
     yes(default_cover)
+    pin = json.loads(
+        (ROOT / "app/pin.mjs").read_text().split("export const pin = ", 1)[1].rstrip(";\n")
+    )
+    assert js("return el('engine-version').textContent") == pin["version"]
+    assert js("return el('version').textContent") == (
+        f"DSE {pin['version']} · Player {pin['player']}"
+    )
     yes("document.querySelector('.brand img').naturalWidth > 0")
     yes(
         "[...document.querySelectorAll('footer nav a')].map(a=>a.textContent).join(',')==='Sources,Notices' && "

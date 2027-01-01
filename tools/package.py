@@ -2,7 +2,13 @@
 """Build a deterministic player source archive without recursively embedding downloads."""
 
 from pathlib import Path
-import gzip, hashlib, json, tarfile, subprocess, sys
+import argparse, gzip, hashlib, json, shutil, tarfile, subprocess, sys
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--release", action="store_true", help="Stage the current GitHub Release assets"
+)
+args = parser.parse_args()
 
 root = Path(__file__).resolve().parents[1]
 name = "dse-" + json.loads((root / "package.json").read_text())["version"]
@@ -75,3 +81,14 @@ with out.open("wb") as file, gzip.GzipFile(
         for p in sorted(out.parent.glob("dse-*.tar.gz"))
     )
 )
+
+if args.release:
+    # Website checksums cover the archive history. Each release stands alone.
+    stage = root / "build/release" / name
+    stage.mkdir(parents=True, exist_ok=True)
+    sums = []
+    for source in (out, root / "docs/release.json"):
+        target = stage / source.name
+        shutil.copyfile(source, target)
+        sums.append(hashlib.sha256(target.read_bytes()).hexdigest() + "  " + target.name)
+    (stage / "SHA256SUMS").write_text("\n".join(sums) + "\n")

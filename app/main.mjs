@@ -1,7 +1,7 @@
-import {LocalPlayer} from './player.mjs?v=1.0.2';
+import {LocalPlayer} from './player.mjs?v=1.0.3';
 import {Sound, db, drawResponse, modes, rateLabel} from './sound.mjs?v=6';
 import {confirmCut, setupEditor} from './editor.mjs';
-import {pin} from './pin.mjs?v=1.0.2';
+import {pin} from './pin.mjs?v=1.0.3';
 
 const $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width: 820px)');
@@ -202,7 +202,8 @@ $('sheet').onclose = () => {
   if (mobile.matches && document.activeElement === document.body) $('sound').focus();
 };
 $('help').onclick = () => $('about').showModal();
-setText('version',`DSE ${pin.player} · libdse ${pin.version}`);
+setText('engine-version',pin.version);
+setText('version',`DSE ${pin.version} · Player ${pin.player}`);
 for (const b of document.querySelectorAll('.close')) b.onclick = () => b.closest('dialog').close();
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('click', event => {

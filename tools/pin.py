@@ -25,7 +25,7 @@ def update():
     )[1]
     folder = ROOT / "vendor" / ("libdse-" + version)
     folder.mkdir(parents=True, exist_ok=True)
-    suite = LIB / "conformance/host-2/manifest.json"
+    suite = LIB / "conformance/host-3/manifest.json"
     inputs = json.loads(suite.read_text())
     assets = LIB / "assets/rooms"
     files = [

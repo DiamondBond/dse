@@ -66,7 +66,7 @@ Open [localhost](http://127.0.0.1:8080/). The app has no installed JavaScript de
 
 ## Versions
 
-DSE player 1.0.2 pins libdse 1.0.1. The [player manifest](docs/release.json) identifies the exact engine and room files. Player versions follow the [SemVer](https://semver.org/) convention for fixes, features and incompatible changes. The player and library can advance independently. For exact audio comparisons, match the [sound specification](https://diamondbond.github.io/libdse/spec/) and test suite.
+[Player 1.0.3](https://github.com/DiamondBond/dse/releases/tag/v1.0.3) runs DSE 1.0.2 through [libdse 1.0.2](https://github.com/DiamondBond/libdse/releases/tag/v1.0.2), built from the [Q2 Pod 2.1.8 renderer](https://github.com/DiamondBond/q2-pod/tree/6c5e2c73a7ae782ab1ee6506c2177f6e96729292). The [player manifest](docs/release.json) identifies the exact engine and room files. Player versions follow the [SemVer](https://semver.org/) convention for fixes, features and incompatible changes. The player and library can advance independently. For exact audio comparisons, match the [sound specification](https://diamondbond.github.io/libdse/spec/) and test suite.
 
 ## Support and contributions
 
