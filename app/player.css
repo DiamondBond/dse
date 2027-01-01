@@ -176,8 +176,9 @@ details[open] summary svg {transform: rotate(90deg)}
 .actions button {flex: 1; padding: 0 8px}
 .actions svg {width: 18px}
 .listening-note {width: min(100%, 436px); color: var(--muted); font-size: .8125rem; line-height: 1.55; text-wrap: pretty}
-.listening-note a {color: var(--ink)}
-.listening-note a,.listening-note span {display: inline-block; max-width: 100%}
+.listening-note span {display: inline-block; max-width: 100%}
+.desktop {display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px}
+.desktop a {flex: auto}
 @media (min-width: 821px) {
   main {row-gap: 11px}
   .deck {margin-bottom: 0}
@@ -261,6 +262,7 @@ textarea {display: block; width: 100%; height: 105px; max-height: 30vh; resize: 
   .wide {display: none}
   .mobile {display: flex !important}
   .deck,.sound {width: min(100%, 436px); margin: 0}
+  .listening-note {text-align: center}
   .art {width: min(100%, 38svh, 372px); border-radius: 12px}
   .song {margin-top: 16px}
   .song h2 {font-size: 1.24rem}
@@ -370,14 +372,14 @@ textarea {display: block; width: 100%; height: 105px; max-height: 30vh; resize: 
 /* Research and playback share the first screen, including on a phone. */
 .brand h1 {font-size: 1.42rem; font-weight: 760; letter-spacing: -.04em}
 .reference {margin-left: auto; gap: 9px}
-.reference a {
+.reference a,.desktop a {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line);
   font-size: .90625rem; font-weight: 590; letter-spacing: -.012em; text-decoration: none;
   min-height: 42px; padding: 0 16px; border-radius: 10px;
 }
-.reference a:hover {background: var(--hover)}
-.reference svg {width: 18px; height: 18px}
+.reference a:hover,.desktop a:hover {background: var(--hover)}
+.reference svg,.desktop svg {width: 18px; height: 18px}
 @media (min-width: 821px) and (max-width: 932px) {
   .top {gap: 7px}
   .reference {gap: 7px}

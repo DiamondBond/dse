@@ -126,6 +126,12 @@ def run(d, url, files):
         "!document.querySelector('#lock') && document.body.innerText.split('Your music stays on this device.').length===2"
     )
     yes(
+        "document.querySelector('.desktop a').href==='https://github.com/DiamondBond/dse-desktop/releases/latest' && "
+        "document.querySelector('.desktop a').textContent==='Download DSE Desktop' && "
+        "document.querySelector('.desktop a').getBoundingClientRect().height>=40 && "
+        "!document.body.textContent.includes('Shanling Q2')"
+    )
+    yes(
         "document.title==='DSE' && el('auto').getAttribute('aria-pressed')==='true' && "
         "!el('auto').disabled && el('manual').getAttribute('aria-pressed')==='false' && "
         "el('trim').disabled && el('trim-value').textContent==='0 dB'"

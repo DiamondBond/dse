@@ -10,7 +10,7 @@
   <title>DSE</title>
   <link rel="canonical" href="https://diamondbond.github.io/dse/">
   <link rel="icon" href="assets/mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="app/player.css?v=9">
+  <link rel="stylesheet" href="app/player.css?v=10">
   <link rel="stylesheet" id="dark-palette" href="app/dark.css" media="(prefers-color-scheme: dark)">
   <script type="module" src="app/main.mjs?v=1.0.3"></script>
 </head>
@@ -139,8 +139,13 @@
         </div>
       </div>
     </section>
-    <p class="listening-note">Your browser may resample audio. <span>Your music stays on this device.</span><br>
-      For the reference sound, try DSE via <a href="https://diamondbond.github.io/q2-pod/#dsp" target="_blank" rel="noopener">Q2 Pod on the Shanling Q2</a>, <span>currently the only player with it built in.</span></p>
+    <div class="listening-note">
+      <p>Your browser may resample audio. <span>Your music stays on this device.</span></p>
+      <div class="desktop">
+        <a href="https://github.com/DiamondBond/dse-desktop/releases/latest" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#import-icon"/></svg>Download DSE Desktop</a>
+        <span>Windows, macOS and Linux</span>
+      </div>
+    </div>
   </main>
   <footer>
     <div class="hints"><span><svg><use href="#headphones"/></svg>Designed for headphones and IEMs</span></div>
@@ -190,7 +195,7 @@
       <p>Open a stereo song and press Play. Use the DSE switch to compare the selected preset with your preamp and EQ alone. Spatial gives a wider sound and Studio keeps it more focused. No room keeps DSE on without the room effect.</p>
       <p>Turn on Match level and wait for the dB reading before comparing. The player measures the same second of audio with and without DSE. It keeps the volume correction while it measures a new preset or EQ setting.</p>
       <h3>Browser playback</h3>
-      <p>The timeline shows the file’s sample rate and the rate DSE uses. Your browser converts the audio if they differ. Your system may also mix or resample the output. The reference implementation in <a href="https://diamondbond.github.io/q2-pod/#dsp" target="_blank" rel="noopener">Q2 Pod</a> runs directly on the Shanling Q2 and skips the browser’s audio path.</p>
+      <p>The timeline shows the file’s sample rate and the rate DSE uses. Your browser converts the audio if they differ. Your system may also mix or resample the output. For native playback and audio device selection, <a href="https://github.com/DiamondBond/dse-desktop/releases/latest" target="_blank" rel="noopener">download DSE Desktop</a> for Windows, macOS or Linux.</p>
       <h3>Headphone correction</h3>
       <p>For sensitive earphones, set Manual preamp to −12 dB before pressing Play. Import a local parametric preset or edit the bands. Auto estimates the cut needed for the highest combined boost. It cannot predict every transient.</p>
       <p>Use Tab to move between controls, Space or Enter to activate a button, arrow keys to adjust sliders and Escape to close a sheet. Space outside a control plays or pauses.</p>
