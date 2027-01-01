@@ -26,6 +26,7 @@ if (
     raise SystemExit("Mismatched reference docs and engine")
 files = [
     root / "index.html",
+    root / "player.html",
     *sorted((root / "app").glob("*")),
     root / "assets/cover.svg",
     root / "assets/diamond.svg",
@@ -51,6 +52,7 @@ with out.open("wb") as file, gzip.GzipFile(
         "tools",
         "package.json",
         "index.html",
+        "player.html",
         "docs/notices.html",
         "docs/release.json",
         "README.md",

@@ -105,6 +105,18 @@ def run(d, url, files):
 
     size(1420, 970)
     d.get(url)
+    yes("document.querySelector('details:not([open]) summary')?.textContent==='Legacy web player'")
+    yes("!document.querySelector('script, audio, #controls') && !document.body.innerText.includes('Shanling Q2')")
+    yes("document.querySelector('.desktop a').href==='https://github.com/DiamondBond/dse-desktop/releases/latest'")
+    yes("document.querySelector('nav a[href=\"reference/publications/studio-and-spatial.html\"]') && "
+        "!!document.querySelector('nav a[href=\"reference/spec/\"]')")
+    for w, h in [(320, 640), (390, 844), (1420, 970)]:
+        size(w, h)
+        yes("document.documentElement.scrollWidth<=innerWidth && document.querySelector('.desktop a').getBoundingClientRect().bottom<=innerHeight")
+    click("summary")
+    yes("document.querySelector('details').innerText.includes('resample') && document.querySelector('details a').href===document.querySelector('.desktop a').href")
+    click('details a[href="player.html"]')
+    yes("document.querySelector('.legacy')?.innerText.includes('resample') && document.querySelector('.legacy a').textContent==='DSE Desktop'")
     yes("document.querySelector('#import')?.disabled===false", 20)
     js("window.el=id=>document.getElementById(id)")
     default_cover = (
@@ -132,7 +144,7 @@ def run(d, url, files):
         "!document.body.textContent.includes('Shanling Q2')"
     )
     yes(
-        "document.title==='DSE' && el('auto').getAttribute('aria-pressed')==='true' && "
+        "document.title==='Legacy web player · DSE' && el('auto').getAttribute('aria-pressed')==='true' && "
         "!el('auto').disabled && el('manual').getAttribute('aria-pressed')==='false' && "
         "el('trim').disabled && el('trim-value').textContent==='0 dB'"
     )

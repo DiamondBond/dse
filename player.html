@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; media-src blob:; img-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Legacy DSE web player. Browsers may resample audio. Use DSE Desktop for critical listening.">
+  <title>Legacy web player · DSE</title>
+  <link rel="canonical" href="https://diamondbond.github.io/dse/player.html">
+  <link rel="icon" href="assets/mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="app/player.css?v=11">
+  <link rel="stylesheet" id="dark-palette" href="app/dark.css" media="(prefers-color-scheme: dark)">
+  <script type="module" src="app/main.mjs?v=1.0.3"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
+    <symbol id="papers" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="15" rx="2"/><path d="M4 7v12q0 2 2 2h10M11 8h5m-5 4h5"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 18l2.4-7H22l-2.6 8H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.4c-1.3.9-1.7 1-1.7 2.3M12 17h.01"/></symbol>
+    <symbol id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 15a2 2 0 0 1 2-2h2v7H5a2 2 0 0 1-2-2Zm18 0a2 2 0 0 0-2-2h-2v7h2a2 2 0 0 0 2-2Z"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.5A1.7 1.7 0 0 1 8.6 3L21 10.5a1.75 1.75 0 0 1 0 3L8.6 21A1.7 1.7 0 0 1 6 19.5Z"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Zm9 0a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="volume-icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute-icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5"/></symbol>
+    <symbol id="back-icon" viewBox="0 0 24 24"><path d="M9 6 5.5 3 9 .5M6 3h6a9.6 9.6 0 1 1-8.8 6"/><path stroke-width="1.5" d="m6.5 12 2-1.6v6m4-4a2 2 0 0 1 4 0v2a2 2 0 0 1-4 0Z"/></symbol>
+    <symbol id="next-icon" viewBox="0 0 24 24"><path d="M15 6 18.5 3 15 .5M18 3h-6a9.6 9.6 0 1 0 8.8 6"/><path stroke-width="1.5" d="m6.5 12 2-1.6v6m4-4a2 2 0 0 1 4 0v2a2 2 0 0 1-4 0Z"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4"/><circle cx="9" cy="6" r="2.5"/><circle cx="15" cy="18" r="2.5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+    <symbol id="import-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="DSE home"><img src="assets/diamond.svg?v=3" width="32" height="32" alt=""><h1>DSE <small id="engine-version"></small></h1></a>
+    <nav aria-label="Reference" class="reference">
+      <a href="reference/spec/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#book"/></svg>Specification</a>
+      <a href="reference/publications/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#papers"/></svg>Publications</a>
+    </nav>
+    <div class="tools">
+      <button id="open" class="primary"><svg><use href="#folder"/></svg><span>Open a song</span></button>
+      <input type="file" id="file" accept="audio/*,.flac,.wav,.mp3,.m4a,.aac" hidden>
+      <button id="theme" class="icon" aria-label="Switch appearance" title="Switch appearance"><svg><use href="#theme-icon"/></svg></button>
+      <button id="help" class="icon" aria-label="Help and about" title="Help and about"><svg><use href="#help-icon"/></svg></button>
+    </div>
+  </header>
+  <aside class="legacy">
+    <strong>Legacy web player</strong>
+    Your browser may resample the audio. To judge how DSE sounds, use <a href="https://github.com/DiamondBond/dse-desktop/releases/latest" target="_blank" rel="noopener">DSE Desktop</a>.
+  </aside>
+  <noscript>Enable JavaScript to process your audio locally with DSE.</noscript>
+  <div class="issue" id="issue" role="alert" hidden><span></span><button id="retry">Retry</button></div>
+  <main>
+    <section class="deck" aria-label="Now playing">
+      <div class="art">
+        <img id="cover" src="assets/cover.svg?v=5" alt="" width="500" height="500">
+        <img id="art" alt="" width="500" height="500" hidden>
+      </div>
+      <div class="song">
+        <h2 id="title" dir="auto">Drop a song here</h2>
+        <p id="artist" dir="auto"></p>
+      </div>
+      <div class="timeline">
+        <label class="sr" for="seek">Song position</label>
+        <input id="seek" type="range" min="0" max="1" step=".01" value="0" disabled>
+        <div class="times"><span id="elapsed">0:00</span><span id="rate"></span><span id="left">−0:00</span></div>
+      </div>
+      <div class="transport">
+        <button id="back" class="icon" aria-label="Back 10 seconds" title="Back 10 seconds" disabled><svg><use href="#back-icon"/></svg></button>
+        <button id="play" aria-label="Play" title="Play" disabled><svg><use href="#play-icon"/></svg></button>
+        <button id="forward" class="icon" aria-label="Forward 10 seconds" title="Forward 10 seconds" disabled><svg><use href="#next-icon"/></svg></button>
+      </div>
+      <div class="volume">
+        <button id="mute" class="icon" aria-label="Mute" title="Mute"><svg><use href="#volume-icon"/></svg></button>
+        <label class="sr" for="volume">Master volume</label>
+        <input type="range" min="0" max="100" value="65" id="volume">
+        <output for="volume" id="level">65%</output>
+      </div>
+    </section>
+
+    <section class="sound" aria-label="Controls">
+      <div class="row wide"><h2>Controls</h2><button id="reset" class="link"><svg><use href="#reset-icon"/></svg>Reset DSE</button></div>
+      <div class="compare">
+        <div class="row">
+          <h3 id="state" aria-live="polite">DSE On · Spatial</h3>
+          <button class="switch" role="switch" id="power" aria-label="DSE" aria-checked="true"></button>
+        </div>
+        <div class="segments presets" role="group" aria-label="Presets">
+          <button data-mode="3" aria-pressed="true" aria-describedby="hint-3">Spatial</button>
+          <button data-mode="4" aria-pressed="false" aria-describedby="hint-4">Studio</button>
+          <button data-mode="5" aria-pressed="false" aria-describedby="hint-5">No room</button>
+        </div>
+        <div class="hint" id="description">
+          <p id="hint-3">Adds depth and eases back on reflections when the recording already has a long decay.</p>
+          <p id="hint-4" aria-hidden="true">Favours early reflections and stays closer to the recording’s tonal balance.</p>
+          <p id="hint-5" aria-hidden="true">DSE stays on without speaker filters or reflections.</p>
+          <p id="hint-bypass" aria-hidden="true">Your preamp and EQ still apply. Turn DSE on to hear the selected preset.</p>
+        </div>
+        <p id="pending" role="status" hidden></p>
+      </div>
+      <button id="sound" class="mobile row" aria-haspopup="dialog"><svg><use href="#tune"/></svg><b>Controls</b><span id="summary">0 dB · EQ flat</span><svg><use href="#chevron"/></svg></button>
+      <div id="sound-host">
+        <div id="controls">
+          <div class="row setting">
+            <label for="match">Match level</label><span class="secondary" id="matching"></span>
+            <button class="switch" role="switch" id="match" aria-label="Match level" aria-checked="false"></button>
+          </div>
+          <details id="advanced">
+            <summary class="row"><span>Advanced DSE</span><span id="width-summary" class="secondary">Width Auto</span><svg><use href="#chevron"/></svg></summary>
+            <div class="details">
+              <label class="row">Smart Width<select id="smart"><option value="0">Off</option><option value="1">On</option><option value="2" selected>Auto</option></select></label>
+              <div class="row range"><label for="width">Width</label><input type="range" min="50" max="150" step="5" id="width" value="130" disabled><output id="width-value" for="width">130%</output></div>
+              <label class="row">Dynamics<select id="dynamics"><option value="0">Off</option><option value="3" selected>Auto</option><option value="1">Low</option><option value="2">High</option></select></label>
+              <label class="row">Spectral Contrast<select id="contrast"><option value="0">Off</option><option value="1" selected>Full range</option><option value="2">Presence only</option></select></label>
+            </div>
+          </details>
+          <div class="section preamp">
+            <div class="row">
+              <h3><label for="trim">Preamp</label></h3>
+              <div class="segments small" role="group" aria-label="Preamp mode">
+                <button id="manual" aria-pressed="false">Manual</button><button id="auto" aria-pressed="true" disabled>Auto</button>
+              </div>
+            </div>
+            <div class="row range"><input type="range" min="-60" max="0" step=".1" value="0" id="trim" disabled><output for="trim" id="trim-value">0 dB</output></div>
+            <div class="hint" id="suggestion">Auto never boosts. No active bands.</div>
+          </div>
+          <div class="section">
+            <div class="row">
+              <h3>Parametric EQ</h3><span id="bands-state" class="secondary">Flat</span>
+              <button class="switch" role="switch" id="bands" aria-label="EQ bands" aria-checked="false" disabled></button>
+            </div>
+            <div class="curve" id="response"></div>
+            <div class="actions">
+              <button id="import"><svg><use href="#import-icon"/></svg>Import preset</button>
+              <button id="edit"><svg><use href="#tune"/></svg>Edit bands</button>
+            </div>
+          </div>
+          <button id="reset-mobile" class="mobile link"><svg><use href="#reset-icon"/></svg>Reset DSE</button>
+        </div>
+      </div>
+    </section>
+    <div class="listening-note">
+      <p>Your music stays on this device.</p>
+      <div class="desktop">
+        <a href="https://github.com/DiamondBond/dse-desktop/releases/latest" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#import-icon"/></svg>Download DSE Desktop</a>
+        <span>Windows, macOS and Linux</span>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="hints"><span><svg><use href="#headphones"/></svg>Designed for headphones and IEMs</span></div>
+    <nav aria-label="Project">
+      <a href="docs/notices.html#sources" target="_blank" rel="noopener">Sources</a>
+      <a href="docs/notices.html" target="_blank" rel="noopener">Notices</a>
+    </nav>
+  </footer>
+  <div id="drop" hidden>Drop one song to open it</div>
+  <div role="status" class="sr" id="notice"></div>
+
+  <dialog id="sheet" aria-labelledby="sound-label">
+    <div class="modal-top row"><h2 id="sound-label">Controls</h2><button class="icon close" aria-label="Close controls"><svg><use href="#close-icon"/></svg></button></div>
+    <div class="body"></div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="eq-label">
+    <div class="modal-top row"><h2 id="eq-label">Parametric EQ</h2><button class="icon close" aria-label="Cancel edits"><svg><use href="#close-icon"/></svg></button></div>
+    <div class="body">
+      <section id="importer">
+        <div class="row"><label for="text">Equalizer APO or AutoEq text</label><button class="link" id="load-text"><svg><use href="#folder"/></svg>Open text file</button></div>
+        <input type="file" id="preset-file" accept=".txt,.cfg,text/plain" hidden>
+        <textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Preamp: -5 dB&#10;Filter 1: ON PK Fc 120 Hz Gain 3 dB Q 1.4"></textarea>
+        <div class="row"><small>Local preview only. Up to 30 bands.</small><button id="preview">Preview</button></div>
+      </section>
+      <div class="issue" id="eq-error" role="alert" hidden></div>
+      <div id="review">
+        <div class="curve" id="draft-graph"></div>
+        <div class="row hint"><span>Left and right · bands only</span><span id="graph-rate"></span></div>
+        <div id="values" class="values"></div>
+        <label class="row" id="choice-row">Apply preamp<select id="choice"></select></label>
+        <p class="hint" id="warning" role="status"></p>
+        <div class="row"><h3 id="band-count">Bands</h3><button id="add" class="link">+ Add band</button></div>
+        <div id="rows"></div>
+        <p id="limits" class="hint">20–20,000 Hz · −24 to +24 dB · Q 0.1–10</p>
+      </div>
+    </div>
+    <div class="modal-foot row"><button class="close">Cancel</button><button class="primary" id="apply">Apply</button></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <div class="body"><h2 id="confirm-title">Reduce the preamp cut?</h2><p id="confirm-message"></p></div>
+    <div class="modal-foot row"><button class="close" autofocus>Keep current</button><button id="accept" class="primary">Reduce cut</button></div>
+  </dialog>
+  <dialog id="about" aria-labelledby="help-label">
+    <div class="modal-top row"><h2 id="help-label">Listening with DSE</h2><button class="icon close" aria-label="Close help"><svg><use href="#close-icon"/></svg></button></div>
+    <div class="body prose">
+      <h3>Open, play and compare</h3>
+      <p>Open a stereo song and press Play. Use the DSE switch to compare the selected preset with your preamp and EQ alone. Spatial gives a wider sound and Studio keeps it more focused. No room keeps DSE on without the room effect.</p>
+      <p>Turn on Match level and wait for the dB reading before comparing. The player measures the same second of audio with and without DSE. It keeps the volume correction while it measures a new preset or EQ setting.</p>
+      <h3>Browser playback</h3>
+      <p>The timeline shows the file’s sample rate and the rate DSE uses. Your browser converts the audio if they differ. Your system may also mix or resample the output. For native playback and audio device selection, <a href="https://github.com/DiamondBond/dse-desktop/releases/latest" target="_blank" rel="noopener">download DSE Desktop</a> for Windows, macOS or Linux.</p>
+      <h3>Headphone correction</h3>
+      <p>For sensitive earphones, set Manual preamp to −12 dB before pressing Play. Import a local parametric preset or edit the bands. Auto estimates the cut needed for the highest combined boost. It cannot predict every transient.</p>
+      <p>Use Tab to move between controls, Space or Enter to activate a button, arrow keys to adjust sliders and Escape to close a sheet. Space outside a control plays or pauses.</p>
+      <h3>No sound?</h3>
+      <p>Check volume, preamp and your output device. Try a stereo WAV or MP3. The browser must provide WebAssembly SIMD, AudioWorklet and a 44.1 or 48 kHz audio context. Your browser may resample the file.</p>
+      <h3>About</h3>
+      <p id="version"></p>
+      <nav class="project-links" aria-label="DSE on GitHub">
+        <a href="https://github.com/DiamondBond/dse" target="_blank" rel="noopener">DSE on GitHub</a>
+        <a href="https://github.com/DiamondBond/libdse" target="_blank" rel="noopener">libdse on GitHub</a>
+        <a href="docs/notices.html" target="_blank" rel="noopener">Licences and credits</a>
+      </nav>
+    </div>
+  </dialog>
+</body>
+</html>

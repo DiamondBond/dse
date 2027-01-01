@@ -12,6 +12,8 @@
   <a href="https://github.com/DiamondBond/libdse"><img src="assets/badges/libdse.svg" alt="libdse" height="26"></a>
 </p>
 
+For critical listening, [download DSE Desktop](https://github.com/DiamondBond/dse-desktop/releases/latest). Browsers may resample audio. The [legacy web player](https://diamondbond.github.io/dse/player.html) remains available.
+
 1. **Open a song** from your device or drop a stereo file on the player.
 2. **Press Play** to hear Spatial through headphones or IEMs.
 3. **Compare** by switching DSE off and on. Your position, EQ, preamp and volume stay in place.
@@ -62,7 +64,7 @@ The [browser verification page](https://diamondbond.github.io/dse/tests/verify.h
 npm start
 ```
 
-Open [localhost](http://127.0.0.1:8080/). The app has no installed JavaScript dependencies. Use Python 3, Node.js 22 and matching Chromium and ChromeDriver binaries to run `npm test` and `npm run test:browser`. The full session check uses FFmpeg and `npm run test:session`. A single media element feeds the WebAssembly worklet and one master gain. The [library](https://github.com/DiamondBond/libdse) supplies the renderer and rooms.
+Open the [homepage](http://127.0.0.1:8080/) or the [legacy player](http://127.0.0.1:8080/player.html). The app has no installed JavaScript dependencies. Use Python 3, Node.js 22 and matching Chromium and ChromeDriver binaries to run `npm test` and `npm run test:browser`. The full session check uses FFmpeg and `npm run test:session`. A single media element feeds the WebAssembly worklet and one master gain. The [library](https://github.com/DiamondBond/libdse) supplies the renderer and rooms.
 
 ## Versions
 
